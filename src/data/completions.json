@@ -634,5 +634,94 @@
     "maxHr": 187,
     "stations": "SkiErg 4:12 · sled push 2:02 · sled pull 3:39 · burpee broad jumps 2:43 · row 4:24 · farmers carry 1:32 · lunges 2:40 · wall balls 3:55 · roxzone 4:19",
     "note": "Sub-1:10 target met. Runs 5:44 / 4:32 / 4:50 / 4:36 / 4:40 / 4:33 / 4:36 / 5:52 (39:23 total, 4:55 average); stations 25:07. Age-group rank 46. Splits from ROXFIT; official results to confirm. 2 min warm-up jog not logged separately."
+  },
+  {
+    "date": "2026-11-23",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Rest",
+    "title": "Chest, Shoulders & Triceps",
+    "time": "1:19:01",
+    "note": "Upper session on the planned rest day after Guangzhou. Strava duration only; no Strong screenshots."
+  },
+  {
+    "date": "2026-11-24",
+    "type": "run",
+    "source": "strava",
+    "planned": "Tempo 2-1-1 · 7 km",
+    "title": "Morning Run · tempo 2-1-1",
+    "distanceKm": 8.59,
+    "time": "48:34",
+    "avgHr": 152,
+    "maxHr": 172,
+    "note": "2 km at 4:55/4:57 (target 5:10), then 1 km at 4:50 and 1 km at 4:53 (target 5:00). 10–15 sec/km faster than target; heart rate to 168–171."
+  },
+  {
+    "date": "2026-11-24",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Afternoon · Lower strength",
+    "title": "Lunch Weight Training",
+    "time": "47:46",
+    "note": "Strava duration only; no Strong screenshots."
+  },
+  {
+    "date": "2026-11-25",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 7.5 km",
+    "title": "Morning Run (treadmill)",
+    "distanceKm": 11.01,
+    "time": "1:05:16",
+    "avgHr": 126,
+    "maxHr": 165,
+    "pace": "5:56/km",
+    "note": "Easy and even: km 5:30–5:57, heart rate 120–135. 3.5 km longer than planned. 11 min easy bike warm-up folded in."
+  },
+  {
+    "date": "2026-11-26",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 6 km",
+    "title": "Lunch Run (treadmill)",
+    "distanceKm": 6.10,
+    "time": "35:25",
+    "avgHr": 124,
+    "maxHr": 140,
+    "pace": "5:48/km",
+    "note": "Easy: km 5:39–6:01, heart rate 111–136."
+  },
+  {
+    "date": "2026-11-26",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Afternoon · HYROX Doubles simulation",
+    "title": "Lunch Weight Training",
+    "time": "49:11",
+    "note": "Weights in place of the simulation, which moved to Friday. Strava duration only."
+  },
+  {
+    "date": "2026-11-27",
+    "type": "hyrox",
+    "source": "strava",
+    "planned": "Easy Run · 5 km",
+    "title": "HYROX Doubles simulation · 8 × 1 km",
+    "distanceKm": 9.41,
+    "time": "1:18:48",
+    "stations": "SkiErg 500 m 2:16 · sled push 25 m at 250 kg 2:33 · sled pull 25 m at 190 kg 3:07 · burpee broad jumps 40 m 2:23 · row 500 m 2:16 · farmers carry 100 m at 32 kg/hand 1:37 · lunges 50 m at 30 kg 3:10 · wall balls 50 at 9 kg 2:20",
+    "note": "Treadmill runs 5:39 / 5:40 / 5:40 / 5:20 / 5:32 / 5:20 / 5:31 / 5:42, no fade. Moved from Thursday afternoon. 13 min easy bike warm-up folded in."
+  },
+  {
+    "date": "2026-11-29",
+    "type": "run",
+    "source": "strava",
+    "planned": "Progressive Long Run · 16 km",
+    "title": "Morning Run (treadmill) · progressive long run",
+    "distanceKm": 15.53,
+    "time": "1:27:47",
+    "avgHr": 140,
+    "maxHr": 180,
+    "pace": "5:39/km",
+    "note": "Moved from Saturday. Km 1–12 at 5:31–5:46 (heart rate 125–148), then 3 km at 5:15 / 5:21 / 5:18. Runna had 6 km at 5:50, 5 km at 5:35, 4 km at 5:25."
   }
 ]
