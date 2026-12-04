@@ -756,5 +756,45 @@
     "time": "42:01",
     "pace": "5:46/km",
     "note": "6.5 km at 5:42/km, inside the easy limit, then 0.8 km cool-down. Runna summary."
+  },
+  {
+    "date": "2026-11-30",
+    "type": "strength",
+    "source": "strava",
+    "planned": "800m Repeats · 9 km",
+    "title": "Morning Weight Training · upper",
+    "time": "27:46",
+    "note": "Incline chest press 30 kg × 12 · chest-supported row 50 kg × 8 · shoulder press 35 kg × 10–12 · lat pulldown 52.5 kg × 8 · cable lateral raise 10 kg × 10. Not in the plan (travel week: one session a day). Strava sets."
+  },
+  {
+    "date": "2026-12-01",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 7.5 km",
+    "title": "Morning Run (treadmill)",
+    "distanceKm": 9.46,
+    "time": "55:01",
+    "avgHr": 147,
+    "maxHr": 161,
+    "pace": "5:49/km",
+    "note": "Every km 5:29–5:43, heart rate 130 → 155. About 2 km longer than planned and faster than the 5:40 easy ceiling. No Runna record for this run."
+  },
+  {
+    "date": "2026-12-01",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Easy Run · 7.5 km + hotel strength A",
+    "title": "Morning Weight Training",
+    "time": "15:36",
+    "note": "Curls only (Strava sets); hotel strength A not done."
+  },
+  {
+    "date": "2026-12-02",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Progressive Run · 8 km",
+    "title": "Morning Weight Training · lower + push",
+    "time": "30:16",
+    "note": "Goblet squat 15 kg 4 × 10–12 · walking lunge 30 kg 3 × 20–22 · deadlift 30 kg 3 × 10–11 · incline bench 45 kg 3 × 5–8 · seated calf raise 30 kg 3 × 15 · heel walks 3 × 25. Strava sets."
   }
 ]
