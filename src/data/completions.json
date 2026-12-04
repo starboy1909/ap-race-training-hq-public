@@ -723,5 +723,38 @@
     "maxHr": 180,
     "pace": "5:39/km",
     "note": "Moved from Saturday. Km 1–12 at 5:31–5:46 (heart rate 125–148), then 3 km at 5:15 / 5:21 / 5:18. Runna had 6 km at 5:50, 5 km at 5:35, 4 km at 5:25."
+  },
+  {
+    "date": "2026-11-30",
+    "type": "run",
+    "source": "Runna",
+    "planned": "800m Repeats · 9 km",
+    "title": "800m Repeats",
+    "distanceKm": 8.02,
+    "time": "52:46",
+    "pace": "6:34/km",
+    "note": "Rep laps 4:44 / 4:33 / 4:53 / 4:42 / 4:39 / 5:11 (target 4:40–5:00). Only about 2.9 km of rep laps recorded against 4.8 km planned: laps split or the session was cut short. Runna summary; Strava not connected."
+  },
+  {
+    "date": "2026-12-02",
+    "type": "run",
+    "source": "Runna",
+    "planned": "Progressive Run · 8 km",
+    "title": "Progressive Run",
+    "distanceKm": 9.03,
+    "time": "52:20",
+    "pace": "5:47/km",
+    "note": "Targets 5:40 / 5:21 (2 km) / 5:10 (2 km) / 4:55; ran 5:31 / 5:13 / 5:30 / 4:48. Third block about 20 sec/km slow. Runna summary."
+  },
+  {
+    "date": "2026-12-03",
+    "type": "run",
+    "source": "Runna",
+    "planned": "Easy Run · 6.5 km",
+    "title": "6.5km Easy Run",
+    "distanceKm": 7.28,
+    "time": "42:01",
+    "pace": "5:46/km",
+    "note": "6.5 km at 5:42/km, inside the easy limit, then 0.8 km cool-down. Runna summary."
   }
 ]
