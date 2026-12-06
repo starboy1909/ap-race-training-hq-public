@@ -796,5 +796,18 @@
     "title": "Morning Weight Training · lower + push",
     "time": "30:16",
     "note": "Goblet squat 15 kg 4 × 10–12 · walking lunge 30 kg 3 × 20–22 · deadlift 30 kg 3 × 10–11 · incline bench 45 kg 3 × 5–8 · seated calf raise 30 kg 3 × 15 · heel walks 3 × 25. Strava sets."
+  },
+  {
+    "date": "2026-12-04",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 5 km",
+    "title": "Morning Run (treadmill) · long run",
+    "distanceKm": 16.01,
+    "time": "1:32:10",
+    "avgHr": 133,
+    "maxHr": 150,
+    "pace": "5:45/km",
+    "note": "Long run moved from Saturday (Runna: 19 km): 16 of 19 km. Every km 5:36–5:52, heart rate 132–147, no fade. One 16 min stop after km 11."
   }
 ]
