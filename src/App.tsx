@@ -81,7 +81,7 @@ export default function App() {
     <Header today={today} nextRace={nextRace} reviewed={planReviewed} />
     <Nav current={route.tab} />
     <Toast message={message} onClose={() => setMessage('')} />
-    {route.tab === 'today' && <Today today={today} day={todayDay} week={todayDay && findWeekForDate(weeks, today)} days={days} nextRace={nextRace} completed={completed} index={index} onToggle={toggle} adjust={adjust[today] ?? []} onAdjust={kinds => adjustDay(today, kinds)} raceIsos={raceIsos} />}
+    {route.tab === 'today' && <Today today={today} day={todayDay} week={todayDay && findWeekForDate(weeks, today)} completed={completed} index={index} onToggle={toggle} adjust={adjust[today] ?? []} onAdjust={kinds => adjustDay(today, kinds)} raceIsos={raceIsos} />}
     {route.tab === 'calendar' && <Calendar weeks={weeks} today={today} routeDate={route.date} completed={completed} index={index} onToggle={toggle} adjust={adjust} onAdjust={adjustDay} raceIsos={raceIsos} navigate={navigate} />}
     {route.tab === 'profile' && <Profile sub={route.sub} today={today} weeks={weeks} days={days} index={index} strength={strengthLog as StrengthEntry[]} />}
     {route.tab === 'races' && <Races today={today} />}

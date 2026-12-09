@@ -1,13 +1,20 @@
+import type { ReactNode } from 'react';
 import { dateOf } from '../lib/dates.ts';
-import { dayStatus, dayPlannedKm } from '../lib/calendar.ts';
-import { TypePill } from './TypePill.tsx';
+import { dayStatus } from '../lib/calendar.ts';
+import { typeColour } from './TypePill.tsx';
 import type { Day, LoggedEntry } from '../lib/types.ts';
 
-export function DayRow({ day, completed, index, selected, onSelect }: { day: Day; completed: Record<string, boolean>; index: Map<string, LoggedEntry[]>; selected: boolean; onSelect: (iso: string) => void }) {
-  const status = dayStatus(day, completed, index); const km = dayPlannedKm(day);
-  return <button className={`day-row${selected ? ' selected' : ''}`} onClick={() => onSelect(dateOf(day))} aria-pressed={selected}>
-    <span className="date">{day.dow}<b>{day.date}</b></span>
-    <span className="day-name"><b>{day.title}</b><small>{day.duration} · RPE {day.rpe}{km ? ` · ${km} km` : ''}{status.includes('done') ? ' · done' : ''}{status.includes('logged') ? ' · logged' : ''}</small>{day.pm && <small className="pm-line">Afternoon · {day.pm.title}{completed[day.id + '-secondary'] ? ' · done' : ''}</small>}</span>
-    <TypePill type={day.type} />
-  </button>;
+// One day of the week: date, the morning and afternoon titles, and what is done. Opens in place.
+export function DayRow({ day, completed, index, selected, today, onSelect, children }: { day: Day; completed: Record<string, boolean>; index: Map<string, LoggedEntry[]>; selected: boolean; today?: boolean; onSelect: (iso: string) => void; children?: ReactNode }) {
+  const status = dayStatus(day, completed, index);
+  const line = (title: string, type: string, done: boolean) => <span className="line"><i style={{ background: typeColour(type) }} aria-hidden="true" />{title}{done && <em> ✓</em>}</span>;
+  return <div className={`day${selected ? ' open' : ''}${today ? ' is-today' : ''}`}>
+    <button className="day-head" onClick={() => onSelect(dateOf(day))} aria-expanded={selected}>
+      <span className="date">{day.dow}<b>{day.date.split(' ')[0]}</b></span>
+      <span className="day-name">{line(day.title, day.type, !!completed[day.id])}{day.pm && line(day.pm.title, day.pm.type, !!completed[day.id + '-secondary'])}
+        {(day.race || day.travel || status.includes('logged')) && <small>{[day.race ? 'Race' : '', day.travel ? 'Away' : '', status.includes('logged') ? 'Logged' : ''].filter(Boolean).join(' · ')}</small>}</span>
+      <span className="chev" aria-hidden="true">{selected ? '−' : '+'}</span>
+    </button>
+    {children && <div className="day-body">{children}</div>}
+  </div>;
 }
