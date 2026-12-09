@@ -5,12 +5,20 @@ import { performanceMarkers, runnaLessons } from '../seasonPlan';
 import { fmtDay } from '../lib/dates.ts';
 import type { Week } from '../lib/types.ts';
 
+// The one number to show large for a pace row, read from its own text, and the colour of its workout type.
+function headline(name: string, pace: string): { text: string; colour: string } {
+  const all = [...pace.matchAll(/\d:\d\d(?:–\d:\d\d)?(?=\/km)/g)].map(m => m[0]);
+  const easy = /easy/i.test(name);
+  const colour = /hyrox/i.test(name) ? 'var(--type-hyrox)' : easy ? 'var(--type-easy)' : /marathon/i.test(name) ? 'var(--type-long)' : /recovery/i.test(name) ? 'var(--text-2)' : 'var(--type-quality)';
+  return { text: easy ? `≤ ${all[all.length - 1] ?? ''}` : all[0] ?? '', colour };
+}
+
 export function Coaching({ week }: { week?: Week }) {
   const structure = week ? week.days.map(d => `${d.dow.charAt(0)}${d.dow.slice(1).toLowerCase()} ${d.title.split(' · ')[0].toLowerCase()}`).join(', ') : '';
   return <section><Overview><p className="eyebrow">COACHING</p><h2 className="wide-only">Specific enough to train well</h2>
     <div className="callout"><b>Train to race, not to stay safe</b><p>{week ? `This week (${week.dates}): ${structure}.` : ''} Every key session has a number to hit. Hard days are hard; easy days stay easy.</p></div></Overview>
     <Fold name="rules" title={<>How the plan changes</>}><Table heads={['Check', 'Rule']} rows={scheduleChangePolicy} /></Fold>
-    <Fold name="pace" title={<>Running pace guide · reviewed {fmtDay(planReviewed)}</>}><p>Set from your September 2026 threshold reps (4:54–5:07/km) and the Runna plan you used for the Kerry Marathon. Treadmill speeds are in kph; treadmill sessions use a 1% incline.</p><Table heads={['Purpose', 'Starting pace', 'Execution']} rows={paceGuide} />
+    <Fold name="pace" title={<>Running pace guide · reviewed {fmtDay(planReviewed)}</>}><p>Set from your September 2026 threshold reps (4:54–5:07/km) and the Runna plan you used for the Kerry Marathon. Treadmill speeds are in kph; treadmill sessions use a 1% incline.</p><div className="pace-list">{[...paceGuide].reverse().map(([name, pace, how]) => { const p = headline(name, pace); return <div className="pace" key={name} style={{ '--c': p.colour } as React.CSSProperties}><b>{name}</b><em>{p.text}<small> /km</small></em><span>{pace}. {how}.</span></div>; })}</div>
     <p>Progression: when every rep of a key session lands on target at RPE 7 or less with even splits, the next one of that type is 5 sec/km faster. Check every two weeks. JPM, the Hong Kong splits and a post-Osaka 5K time trial recalibrate the whole guide.</p></Fold>
     <Fold name="stations" title={<>HYROX Pro Doubles Men · race standard</>}><Table heads={['Station', 'Team distance / repetitions', 'Race load']} rows={stations} /><p>Each athlete runs all 8 × 1 km; station work is shared. <a href="https://maintain.hyrox.com/rulebooks/HYROX_RulebookDoubles_EN.pdf" target="_blank" rel="noreferrer">Official 2026/27 doubles rulebook</a> · confirm final event briefing before racing.</p></Fold>
     <Fold name="sleds" title={<>Sleds · train at race load</>}><div className="callout"><b>Your September best sets (253 kg push, 215 kg pull) are above race load.</b><p>So the plan uses race loads: 202 kg total push and 153 kg total pull, in 12.5 m lengths. Record total = sled + plates, and keep the lane and shoes the same.</p></div>

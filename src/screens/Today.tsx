@@ -1,26 +1,27 @@
 import { DaySessions } from '../components/DaySessions.tsx';
-import { plannedKmRange, weekActualKm, weekRange } from '../lib/calendar.ts';
-import { sessionsOf, weekSessions } from '../lib/sessions.ts';
+import { Bar } from '../components/Header.tsx';
+import { Sub60Link } from '../components/Sub60.tsx';
+import { Icon, kindColour } from '../components/Icon.tsx';
+import { weekSessions } from '../lib/sessions.ts';
 import { adjustLocked, type AdjustKind } from '../lib/adjust.ts';
-import type { Day, Week, LoggedEntry } from '../lib/types.ts';
+import { daysBetween, dateOf } from '../lib/dates.ts';
+import type { Day, Week } from '../lib/types.ts';
 
-type Props = { today: string; day?: Day; week?: Week; completed: Record<string, boolean>; index: Map<string, LoggedEntry[]>; onToggle: (id: string) => void; adjust: AdjustKind[]; onAdjust: (kinds: AdjustKind[]) => void; raceIsos: string[] };
+type Props = { today: string; day?: Day; week?: Week; nextRace?: Day; completed: Record<string, boolean>; onToggle: (id: string) => void; adjust: AdjustKind[]; onAdjust: (kinds: AdjustKind[]) => void; raceIsos: string[] };
 
-// One thing at a time: the next session large, the other as a line, one line for the week.
-export function Today({ today, day, week, completed, index, onToggle, adjust, onAdjust, raceIsos }: Props) {
+// Today: the next session large, the day's other session under it, then the week at a glance.
+export function Today({ today, day, week, nextRace, completed, onToggle, adjust, onAdjust, raceIsos }: Props) {
   if (!day || !week) return <section><h2>Season complete</h2><p>No session is planned for {today}. Open the <a href="#calendar">week view</a> to browse the plan.</p></section>;
-  const range = plannedKmRange(week.volume); const actual = weekActualKm(index, weekRange(week));
-  const count = sessionsOf(day).length; const tally = weekSessions(week.days, completed);
-  const headline = day.race ? 'Race day' : day.type === 'REST' ? 'Rest day' : count > 1 ? 'Two sessions today' : 'One session today';
-  const pct = tally.total ? Math.round((tally.done / tally.total) * 100) : 0;
+  const tally = weekSessions(week.days, completed);
+  const toRace = nextRace?.iso ? daysBetween(today, nextRace.iso) : undefined;
+  const race = nextRace?.title.split(' · ')[0].replace(/^(AIA|BYD) /, '').replace('HYROX ', '').replace('Standard Chartered ', '');
   return <section className="today">
-    <p className="dateline">{day.dow} {day.date} · {week.phase}{day.travel ? ' · away' : ''}</p>
-    <h2>{headline}</h2>
-    <DaySessions day={day} completed={completed} onToggle={onToggle} adjust={adjust} onAdjust={onAdjust} locked={adjustLocked(day, raceIsos)} adjustLabel="Adjust today" focus />
-    <a className="week-row" href="#calendar">
-      <span><b>This week</b>{tally.done} of {tally.total} sessions{range ? ` · ${actual} of ${range.min === range.max ? range.min : `${range.min}–${range.max}`} km` : ''}</span>
-      <span className="week-meter" aria-hidden="true"><i style={{ width: `${pct}%` }} /></span>
-      <i aria-hidden="true">›</i>
-    </a>
+    <Bar>{nextRace && toRace !== undefined && <a className="countdown" href="#races"><b>{toRace === 0 ? 'Today' : `${toRace} day${toRace === 1 ? '' : 's'}`}</b>{race}</a>}</Bar>
+    <DaySessions day={day} view="today" completed={completed} onToggle={onToggle} adjust={adjust} onAdjust={onAdjust} locked={adjustLocked(day, raceIsos)} />
+    <div className="sec"><h3>This week</h3><span>{tally.done} of {tally.total} done</span></div>
+    <div className="wk">{week.days.map(d => { const iso = dateOf(d); const mark = (kind: string, done: boolean) => done ? <u><Icon name="check" /></u> : <i style={{ background: kindColour(kind) }} />;
+      return <a key={d.id} href={`#calendar/${iso}`} className={iso === today ? 'now' : undefined} aria-label={`${d.dow} ${d.date}: ${d.title}${d.pm ? `, then ${d.pm.title}` : ''}`}>
+        <small>{d.dow.slice(0, 1)}</small><b>{Number(d.date.split(' ')[0])}</b><span className="m">{mark(d.type, !!completed[d.id])}{d.pm && mark(d.pm.type, !!completed[d.id + '-secondary'])}</span></a>; })}</div>
+    <Sub60Link />
   </section>;
 }

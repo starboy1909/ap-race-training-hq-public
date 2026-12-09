@@ -4,7 +4,7 @@ import { A_RACES } from './seasonPlan';
 import completions from './data/completions.json';
 import strengthLog from './data/strength.json';
 import { Nav } from './components/Nav.tsx';
-import { Header } from './components/Header.tsx';
+import { Header, SegNav } from './components/Header.tsx';
 import { Toast } from './components/Toast.tsx';
 import { Today } from './screens/Today.tsx';
 import { Calendar } from './screens/Calendar.tsx';
@@ -15,7 +15,8 @@ import { Records } from './screens/Records.tsx';
 import { Coaching } from './screens/Coaching.tsx';
 import { Season } from './screens/Season.tsx';
 import { useHashRoute } from './lib/useHashRoute.ts';
-import { todayIso, dateOf } from './lib/dates.ts';
+import { todayIso, dateOf, fmtShort } from './lib/dates.ts';
+import { toHash } from './lib/route.ts';
 import { readJson, writeJson, download } from './lib/storage.ts';
 import { isSnapshotFile, mergeSnapshot, mergeBackup } from './lib/backup.ts';
 import { findWeekForDate, indexLogsByDate } from './lib/calendar.ts';
@@ -57,7 +58,8 @@ export default function App() {
     setMessage(ok ? 'Saved on this device' : 'Could not save: device storage is unavailable or full. Export a backup.');
     return ok;
   }
-  function toggle(id: string) { const next = { ...completed, [id]: !completed[id] }; if (save(keys[0], next)) setCompleted(next); }
+  // A tick shows on the card itself, so only a failed save needs a message.
+  function toggle(id: string) { const next = { ...completed, [id]: !completed[id] }; if (writeJson(keys[0], next)) setCompleted(next); else setMessage('Could not save: device storage is unavailable or full. Export a backup.'); }
   function session(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); const f = new FormData(e.currentTarget); const entry = Object.fromEntries(f.entries()) as ManualLog;
     entry.id = crypto.randomUUID(); entry.load = Number(entry.minutes) * Number(entry.rpe);
@@ -79,11 +81,12 @@ export default function App() {
   const exportBackup = () => download('race-hq-private-backup.json', { version: 1, exportedAt: new Date().toISOString(), storage: Object.fromEntries(keys.map(k => [k, readJson(k, null)])) });
 
   return <main className="app-shell">
-    <Header today={today} nextRace={nextRace} reviewed={planReviewed} route={route} />
-    <Nav current={route.tab} />
+    <Header route={route} title={route.tab === 'today' ? fmtShort(today).replace(',', '') : undefined} />
+    <Nav current={route.sub ? 'more' : route.tab} />
     <Toast message={message} onClose={() => setMessage('')} />
+    <SegNav route={route} hash={toHash(route)} />
     <SectionContext.Provider value={sectionOf(route)}>
-    {route.tab === 'today' && <Today today={today} day={todayDay} week={todayDay && findWeekForDate(weeks, today)} completed={completed} index={index} onToggle={toggle} adjust={adjust[today] ?? []} onAdjust={kinds => adjustDay(today, kinds)} raceIsos={raceIsos} />}
+    {route.tab === 'today' && <Today today={today} day={todayDay} week={todayDay && findWeekForDate(weeks, today)} nextRace={nextRace} completed={completed} onToggle={toggle} adjust={adjust[today] ?? []} onAdjust={kinds => adjustDay(today, kinds)} raceIsos={raceIsos} />}
     {route.tab === 'calendar' && <Calendar weeks={weeks} today={today} routeDate={route.date} completed={completed} index={index} onToggle={toggle} adjust={adjust} onAdjust={adjustDay} raceIsos={raceIsos} navigate={navigate} />}
     {route.tab === 'profile' && <Profile today={today} weeks={weeks} days={days} index={index} strength={strengthLog as StrengthEntry[]} />}
     {route.tab === 'races' && <Races today={today} />}
@@ -92,6 +95,5 @@ export default function App() {
     {route.tab === 'more' && route.sub === 'coach' && <Coaching week={current} />}
     {route.tab === 'more' && route.sub === 'season' && <Season today={today} upcoming={upcoming} />}
     </SectionContext.Provider>
-    <footer className="wide-only">AMAR / ENDURANCE LAB <span>One plan · one record · consistent progression</span></footer>
   </main>;
 }

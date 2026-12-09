@@ -1,31 +1,18 @@
+/* One look, always dark. A colour per workout type, used as the card itself. */
 :root {
   color-scheme: dark;
-  --bg: #111719; --surface: #1c272a; --surface-2: #202d2e; --surface-3: #24302d;
-  --border: #334145; --border-strong: #405054;
-  --text: #e7ebef; --text-2: #b3c1c5; --text-muted: #99adb4;
-  --accent: #c3ef74; --accent-ink: #172014; --accent-soft: rgba(195, 239, 116, .14);
-  --ok: #7fbdac; --warn: #f0c674; --danger: #ef7474;
-  --type-quality: #c3ef74; --type-hyrox: #f0a35e; --type-strength: #7fa7f0; --type-easy: #7fbdac; --type-run: #7fbdac;
-  --type-long: #4f9a8a; --type-race: #ef7474; --type-recovery: #a7b7bd; --type-rest: #5b6b70; --type-optional: #8a9aa0;
+  --bg: #0A0C0F; --surface: #14181D; --surface-2: #1C2128; --surface-3: #1C2128;
+  --border: #262C35; --border-strong: #37404B;
+  --text: #F4F6F8; --text-2: #B3BCC7; --text-muted: #7C8794; --ink: #0A0C0F;
+  --accent: #E6F25A; --accent-ink: #0A0C0F; --accent-soft: rgba(230, 242, 90, .14);
+  --ok: #2DD4A7; --warn: #FFB454; --danger: #FF5A6E;
+  --type-easy: #2DD4A7; --type-run: #2DD4A7; --type-quality: #E6F25A; --type-long: #5B9BFF; --type-hyrox: #FF8A3D;
+  --type-strength: #B48CFF; --type-race: #FF5A6E; --type-rest: #3A424D; --type-recovery: #7C8794; --type-optional: #7C8794;
+  --v-hit: var(--ok); --v-hold: var(--warn); --v-repeat: var(--danger); --v-logged: var(--text-muted);
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-8: 48px;
-  --r-s: 6px; --r-m: 10px; --r-l: 16px; --r-pill: 999px;
-  --fs-xs: 12px; --fs-s: 14px; --fs-m: 17px; --fs-l: 18px; --fs-xl: 24px; --fs-2xl: clamp(28px, 7vw, 40px);
-  --font-body: 'DM Sans', system-ui, sans-serif; --font-head: 'Space Grotesk', system-ui, sans-serif;
-  --tag-bg: #263330; --tag-fg: #cae5b3; --tag-border: #405849; --callout-bg: #1a2427; --form-bg: #192326; --toast-bg: #293f2a; --th-fg: #b1c690; --row-hover: #1a2326; --input-border: #4c6068;
-  --nav-h: 56px; --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); --content-max: 1280px; --tap: 44px;
-}
-:root { --v-hit: var(--ok); --v-hold: var(--warn); --v-repeat: var(--danger); --v-logged: var(--text-muted); }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #f5f7f4; --surface: #ffffff; --surface-2: #eef2ee; --surface-3: #e9efe6;
-    --border: #d5dcd6; --border-strong: #b9c3bb;
-    --text: #15201c; --text-2: #35433d; --text-muted: #5f6f67;
-    --accent: #4f7a12; --accent-ink: #ffffff; --accent-soft: rgba(79, 122, 18, .12);
-    --ok: #2f7f69; --warn: #9a6a00; --danger: #b73a3a;
-    --type-quality: #4f7a12; --type-hyrox: #b5641c; --type-strength: #2e5fb8; --type-easy: #2f7f69; --type-run: #2f7f69;
-    --type-long: #246b5c; --type-race: #b73a3a; --type-recovery: #5f6f67; --type-rest: #8a9690; --type-optional: #8a9690;
-    --tag-bg: #e6efdc; --tag-fg: #2f5100; --tag-border: #b9d08f; --callout-bg: #eef3e8; --form-bg: #eef2ee; --toast-bg: #dcefd8; --th-fg: #3f6300; --row-hover: #f0f4ee; --input-border: #b9c3bb;
-  }
+  --r-s: 10px; --r-m: 14px; --r-l: 22px; --r-xl: 28px; --r-pill: 999px;
+  --fs-xs: 12px; --fs-s: 14px; --fs-m: 16px; --fs-l: 19px; --fs-xl: 24px;
+  --font-body: 'Inter', system-ui, sans-serif; --font-head: 'Outfit', system-ui, sans-serif;
+  --th-fg: #7C8794; --tap: 44px; --nav-h: 56px; --gutter: 20px; --content-max: 560px;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
 }

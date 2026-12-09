@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { Icon } from '../components/Icon.tsx';
 import { MENU } from '../lib/menu.ts';
 import { fmtDay } from '../lib/dates.ts';
 
-// Everything else, by name. One tap each.
+// Five tiles. Each opens a screen with chips for its sections.
 export function More({ reviewed }: { reviewed: string }) {
   const [busy, setBusy] = useState(false);
   // Fetch the newest version: update the offline copy, drop cached files, reload.
@@ -15,10 +16,9 @@ export function More({ reviewed }: { reviewed: string }) {
     location.reload();
   }
   return <section className="more">
-    <p className="eyebrow">MORE</p><h2 className="wide-only">Everything else</h2>
-    {MENU.map(g => <div className="menu-group" key={g.group}><h3>{g.group}</h3>
-      <div className="menu">{g.items.map(i => <a key={i.hash} href={i.hash}>{i.label}<i aria-hidden="true">›</i></a>)}</div></div>)}
-    <div className="version"><p className="muted">Plan reviewed {fmtDay(reviewed)} · site built {__BUILD__}</p>
-      <button onClick={refresh} disabled={busy}>{busy ? 'Refreshing…' : 'Refresh to the latest version'}</button></div>
+    <div className="tiles-grid">{MENU.map((g, i) => <a key={g.group} href={g.items[0].hash} className={`tile${i === MENU.length - 1 && MENU.length % 2 ? ' wide' : ''}`} style={{ '--c': `var(--type-${g.tone})` } as React.CSSProperties}>
+      <span className="ic"><Icon name={g.icon} /></span><span><b>{g.group}</b><span>{g.blurb}</span></span></a>)}</div>
+    <div className="version"><p className="muted">Plan reviewed {fmtDay(reviewed)} · built {__BUILD__}</p>
+      <button className="round-text" onClick={refresh} disabled={busy}>{busy ? 'Refreshing…' : 'Refresh'}</button></div>
   </section>;
 }
