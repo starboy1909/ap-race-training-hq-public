@@ -12,7 +12,7 @@
   --fs-xs: 12px; --fs-s: 14px; --fs-m: 17px; --fs-l: 18px; --fs-xl: 24px; --fs-2xl: clamp(28px, 7vw, 40px);
   --font-body: 'DM Sans', system-ui, sans-serif; --font-head: 'Space Grotesk', system-ui, sans-serif;
   --tag-bg: #263330; --tag-fg: #cae5b3; --tag-border: #405849; --callout-bg: #1a2427; --form-bg: #192326; --toast-bg: #293f2a; --th-fg: #b1c690; --row-hover: #1a2326; --input-border: #4c6068;
-  --nav-h: 56px; --safe-b: env(safe-area-inset-bottom, 0px); --content-max: 1280px; --tap: 44px;
+  --nav-h: 56px; --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); --content-max: 1280px; --tap: 44px;
 }
 :root { --v-hit: var(--ok); --v-hold: var(--warn); --v-repeat: var(--danger); --v-logged: var(--text-muted); }
 

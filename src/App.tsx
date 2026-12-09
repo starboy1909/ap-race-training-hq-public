@@ -19,6 +19,8 @@ import { todayIso, dateOf } from './lib/dates.ts';
 import { readJson, writeJson, download } from './lib/storage.ts';
 import { isSnapshotFile, mergeSnapshot, mergeBackup } from './lib/backup.ts';
 import { findWeekForDate, indexLogsByDate } from './lib/calendar.ts';
+import { sectionOf } from './lib/menu.ts';
+import { SectionContext } from './components/Fold.tsx';
 import type { AdjustKind } from './lib/adjust.ts';
 import type { Completion, StrengthEntry, ManualLog, Snapshot } from './lib/types.ts';
 import './styles.css';
@@ -48,7 +50,6 @@ export default function App() {
     const next = Object.fromEntries(Object.entries({ ...adjust, [iso]: kinds }).filter(([d, k]) => d >= today && k.length));
     writeJson(ADJUST_KEY, next); setAdjust(next);
   }
-  const [recordView, setRecordView] = useState('sessions');
   const index = useMemo(() => indexLogsByDate(completions as Completion[], strengthLog as StrengthEntry[], logs), [logs]);
 
   function save(key: string, value: unknown) {
@@ -78,17 +79,19 @@ export default function App() {
   const exportBackup = () => download('race-hq-private-backup.json', { version: 1, exportedAt: new Date().toISOString(), storage: Object.fromEntries(keys.map(k => [k, readJson(k, null)])) });
 
   return <main className="app-shell">
-    <Header today={today} nextRace={nextRace} reviewed={planReviewed} />
+    <Header today={today} nextRace={nextRace} reviewed={planReviewed} route={route} />
     <Nav current={route.tab} />
     <Toast message={message} onClose={() => setMessage('')} />
+    <SectionContext.Provider value={sectionOf(route)}>
     {route.tab === 'today' && <Today today={today} day={todayDay} week={todayDay && findWeekForDate(weeks, today)} completed={completed} index={index} onToggle={toggle} adjust={adjust[today] ?? []} onAdjust={kinds => adjustDay(today, kinds)} raceIsos={raceIsos} />}
     {route.tab === 'calendar' && <Calendar weeks={weeks} today={today} routeDate={route.date} completed={completed} index={index} onToggle={toggle} adjust={adjust} onAdjust={adjustDay} raceIsos={raceIsos} navigate={navigate} />}
-    {route.tab === 'profile' && <Profile sub={route.sub} today={today} weeks={weeks} days={days} index={index} strength={strengthLog as StrengthEntry[]} />}
+    {route.tab === 'profile' && <Profile today={today} weeks={weeks} days={days} index={index} strength={strengthLog as StrengthEntry[]} />}
     {route.tab === 'races' && <Races today={today} />}
-    {route.tab === 'more' && !route.sub && <More />}
-    {route.tab === 'more' && route.sub === 'records' && <Records today={today} completions={completions as Completion[]} strength={strengthLog as StrengthEntry[]} logs={logs} snapshot={snapshot} archiveRows={archiveRows} view={recordView} setView={setRecordView} onSession={session} onImport={importData} onExport={exportBackup} />}
+    {route.tab === 'more' && !route.sub && <More reviewed={planReviewed} />}
+    {route.tab === 'more' && route.sub === 'records' && <Records today={today} completions={completions as Completion[]} strength={strengthLog as StrengthEntry[]} logs={logs} snapshot={snapshot} archiveRows={archiveRows} onSession={session} onImport={importData} onExport={exportBackup} />}
     {route.tab === 'more' && route.sub === 'coach' && <Coaching week={current} />}
     {route.tab === 'more' && route.sub === 'season' && <Season today={today} upcoming={upcoming} />}
-    <footer>AMAR / ENDURANCE LAB <span>One plan · one record · consistent progression</span></footer>
+    </SectionContext.Provider>
+    <footer className="wide-only">AMAR / ENDURANCE LAB <span>One plan · one record · consistent progression</span></footer>
   </main>;
 }

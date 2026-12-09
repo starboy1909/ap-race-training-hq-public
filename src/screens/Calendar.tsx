@@ -22,16 +22,15 @@ export function Calendar({ weeks, today, routeDate, completed, index, onToggle, 
   const select = (iso: string) => { setSelected(iso); navigate({ tab: 'calendar', date: iso }, { replace: true }); };
   const goWeek = (n: number) => { const w = weeks[i + n]; if (w) select(dateOf(w.days[0])); };
   return <section className="week-screen">
-    <div className="section-head"><div><p className="eyebrow">WEEK</p><h2>{week.dates}</h2></div>
+    <div className="section-head"><div><p className="eyebrow">WEEK</p><h2>{week.dates.replace(/ \d{4}(\/\d\d)?$/, '')}</h2></div>
       <div className="week-tools"><button onClick={() => select(today)}>Today</button>
         <label className="jump"><span className="visually-hidden">Jump to week</span><select value={week.id} onChange={e => { const w = weeks.find(x => x.id === e.target.value); if (w) select(dateOf(w.days[0])); }}>{weeks.map(w => <option key={w.id} value={w.id}>{w.label} · {w.dates} · {w.phase}</option>)}</select></label></div></div>
     <WeekStrip week={week} today={today} selected={selected} completed={completed} index={index} onSelect={select} onPrev={() => goWeek(-1)} onNext={() => goWeek(1)} />
     <WeekHeader week={week} completed={completed} index={index} />
     <div className="day-list">{week.days.map(d => { const iso = dateOf(d); const open = iso === selected;
-      return <DayRow key={d.id} day={d} completed={completed} index={index} selected={open} today={iso === today} onSelect={select}>
+      return <DayRow key={d.id} day={d} completed={completed} selected={open} today={iso === today} onSelect={select}>
         {open && <><DaySessions day={d} completed={completed} onToggle={onToggle} adjust={adjust[iso]} onAdjust={iso >= today ? kinds => onAdjust(iso, kinds) : undefined} locked={adjustLocked(d, raceIsos)} />
           {(index.get(iso)?.length ?? 0) > 0 && <Logged entries={index.get(iso)!} title="Logged this day" />}</>}
       </DayRow>; })}</div>
-    <p className="muted gate">{week.gate || 'Historical prescriptions and verified workout details are preserved. A tick is your own log; it does not prove a synced completion.'}</p>
   </section>;
 }

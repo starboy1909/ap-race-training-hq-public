@@ -1,18 +1,24 @@
-import { Table } from '../components/Table.tsx';
 import { Fold } from '../components/Fold.tsx';
-import { chronologicalRaces as races, procamEvents } from '../raceData';
+import { chronologicalRaces as races, procamEvents, type Race } from '../raceData';
+import { daysBetween } from '../lib/dates.ts';
+
+// One row per race: name, date, days to go. Status, notes and the source open on tap.
+function RaceRow({ r, today }: { r: Race; today: string }) {
+  const days = daysBetween(today, r.startIso);
+  return <details className="race"><summary><span><b>{r.name}</b><small>{r.date}</small></span>{days >= 0 && <em>{days} d</em>}</summary>
+    <div className="race-body"><span className="tag">{r.status}</span><p><b>{r.type}</b></p><p>{r.note}</p>{r.sourceUrl && <p><a href={r.sourceUrl} target="_blank" rel="noreferrer">{r.sourceLabel}</a></p>}<small>Reviewed {r.checked}</small></div></details>;
+}
 
 export function Races({ today }: { today: string }) {
-  const groups: [string, typeof races][] = [
-    ['Confirmed & training toward', races.filter(r => r.category === 'campaign' && r.status !== 'DONE' && r.priority !== 'INACTIVE' && r.startIso >= today)],
-    ['Registration opportunities · date order', races.filter(r => r.category !== 'campaign' && r.startIso >= today)],
-    ['Inactive / retained entry record', races.filter(r => r.priority === 'INACTIVE')],
-  ];
-  return <section><p className="eyebrow">RACE HQ</p><h2>Races, earliest first</h2>
-    <Fold title={<>Upcoming timeline · all active statuses</>} open><Table heads={['Event', 'Date', 'Status']} rows={races.filter(r => r.startIso >= today && r.status !== 'DONE' && r.priority !== 'INACTIVE').map(r => [r.name, r.date, r.status])} />
-    <p>Road-race scan: <a href="https://fitz.hk/hksports-timetable/" target="_blank" rel="noreferrer">Fitz calendar</a> · <a href="https://joymiles.hk/product/rac10k/" target="_blank" rel="noreferrer">RAC organizer</a>. Dates alone do not establish open registration; nothing joins the plan until entry is paid and confirmed.</p>
-    {groups.map(([title, list]) => <div key={title}><h3>{title}</h3><div className="race-grid">{list.map(r => <article key={r.name}><span className="tag">{r.status}</span><h4>{r.name}</h4><b>{r.date} · {r.type}</b><p>{r.note}</p>{r.sourceUrl && <a href={r.sourceUrl} target="_blank" rel="noreferrer">{r.sourceLabel}</a>}<small>Reviewed {r.checked}</small></article>)}</div></div>)}
-    <details><summary>Optional Procam sequence</summary><div className="race-grid">{procamEvents.map(r => <article key={r.name}><h4>{r.name} · {r.date}</h4><p>{r.registration} · {r.fit}</p><a href={r.sourceUrl} target="_blank" rel="noreferrer">Official information</a></article>)}</div></details>
-    <p>Completed events are in Profile. A target is a committed planning goal, not proof of personal registration. Ballots remain unconfirmed until selected and paid.</p></Fold>
+  const confirmed = races.filter(r => r.category === 'campaign' && r.status !== 'DONE' && r.priority !== 'INACTIVE' && r.startIso >= today);
+  const open = races.filter(r => r.category !== 'campaign' && r.startIso >= today);
+  const inactive = races.filter(r => r.priority === 'INACTIVE');
+  return <section><p className="eyebrow">RACES</p><h2>{confirmed.length} races entered</h2>
+    <div className="race-list">{confirmed.map(r => <RaceRow key={r.name} r={r} today={today} />)}</div>
+    {open.length > 0 && <Fold name="open" title={`Not entered · ${open.length} to watch`} open={false}><p className="muted">Dates alone do not mean registration is open. Nothing joins the plan until entry is paid and confirmed.</p><div className="race-list">{open.map(r => <RaceRow key={r.name} r={r} today={today} />)}</div>
+      <p className="muted">Road-race scan: <a href="https://fitz.hk/hksports-timetable/" target="_blank" rel="noreferrer">Fitz calendar</a> · <a href="https://joymiles.hk/product/rac10k/" target="_blank" rel="noreferrer">RAC organizer</a>.</p></Fold>}
+    {inactive.length > 0 && <Fold name="inactive" title="Inactive entries" open={false}><div className="race-list">{inactive.map(r => <RaceRow key={r.name} r={r} today={today} />)}</div></Fold>}
+    <Fold name="procam" title="Optional Procam sequence" open={false}><div className="race-list">{procamEvents.map(r => <details className="race" key={r.name}><summary><span><b>{r.name}</b><small>{r.date}</small></span></summary><div className="race-body"><p>{r.registration} · {r.fit}</p><p><a href={r.sourceUrl} target="_blank" rel="noreferrer">Official information</a></p></div></details>)}</div></Fold>
+    <p className="muted gate">Completed races are under More → Race results.</p>
   </section>;
 }

@@ -17,5 +17,13 @@ test('empty, junk and dates', () => {
   assert.deepEqual(parseHash('#more/season'), { tab: 'more', sub: 'season' });
 });
 test('toHash round-trips canonical hashes', () => {
-  for (const h of ['#today', '#calendar', '#calendar/2026-11-05', '#profile', '#profile/results', '#races', '#more', '#more/records']) assert.equal(toHash(parseHash(h)), h);
+  for (const h of ['#today', '#calendar', '#calendar/2026-11-05', '#profile', '#profile/results', '#races', '#more', '#more/records', '#more/coach/pace', '#profile/lifts']) assert.equal(toHash(parseHash(h)), h);
+});
+test('sections and new aliases', () => {
+  assert.deepEqual(parseHash('#more/coach/pace'), { tab: 'more', sub: 'coach', section: 'pace' });
+  assert.deepEqual(parseHash('#more/coach/Bad Section'), { tab: 'more', sub: 'coach' });
+  assert.deepEqual(parseHash('#more/nope/pace'), { tab: 'more' });
+  assert.deepEqual(parseHash('#profile/load'), { tab: 'profile', sub: 'load' });
+  assert.deepEqual(parseHash('#week'), { tab: 'calendar' });
+  assert.deepEqual(parseHash('#progress'), { tab: 'profile' });
 });

@@ -42,7 +42,7 @@
 .callout { border-left: 3px solid var(--accent); padding: 14px 18px; background: var(--callout-bg); margin: var(--s-4) 0; border-radius: 0 var(--r-s) var(--r-s) 0; }
 .callout p { margin-bottom: 0; }
 .empty { border: 1px dashed var(--border-strong); padding: 22px; border-radius: var(--r-s); color: var(--text-muted); }
-details:not(.day-card):not(.fold):not(.focus):not(.optional) { padding: 14px 16px; border: 1px solid var(--border); margin: var(--s-4) 0; border-radius: var(--r-s); }
+details:not(.day-card):not(.fold):not(.focus):not(.optional):not(.race) { padding: 14px 16px; border: 1px solid var(--border); margin: var(--s-4) 0; border-radius: var(--r-s); }
 details summary { cursor: pointer; min-height: 28px; }
 
 /* Tables: desktop table, phone card list */

@@ -34,6 +34,23 @@ export function SessionRow({ session, label, done, adjusted, onOpen, onToggle }:
   </div>;
 }
 
+// Today's next session, large: the one thing to do now.
+export function SessionHero({ session, label, done, adjusted, onOpen, onToggle }: { session: Session; label: string; done: boolean; adjusted?: boolean; onOpen: () => void; onToggle: (id: string) => void }) {
+  return <div className="hero" style={{ '--type': typeColour(session.kind) } as React.CSSProperties}>
+    <span className="slot"><i aria-hidden="true" />{label}{adjusted && <em>Adjusted</em>}</span>
+    <b>{session.title}</b>
+    <span className="target">{targetOf(session)}</span>
+    <span className="meta">{meta(session)}</span>
+    <div className="hero-actions"><button className="primary" onClick={onOpen} aria-haspopup="dialog">Open session</button>
+      <button className={`tick${done ? ' on' : ''}`} onClick={() => onToggle(session.id)} aria-pressed={done} aria-label={`${done ? 'Done' : 'Mark as done'}: ${session.title}`}>{done ? '✓' : ''}</button></div>
+  </div>;
+}
+// The day's other session, as one line.
+export function SessionLine({ session, label, done, onOpen }: { session: Session; label: string; done: boolean; onOpen: () => void }) {
+  return <button className={`mini${done ? ' is-done' : ''}`} onClick={onOpen} aria-haspopup="dialog" style={{ '--type': typeColour(session.kind) } as React.CSSProperties}>
+    <i aria-hidden="true" /><span><small>{done ? 'Done' : label}</small>{session.title}</span><em aria-hidden="true">{done ? '✓' : '›'}</em></button>;
+}
+
 // The full session, one step per line, with the numbers picked out.
 export function SessionSheet({ session, label, done, onToggle, onClose }: { session: Session; label: string; done: boolean; onToggle: (id: string) => void; onClose: () => void }) {
   const rest = session.kind === 'REST';
