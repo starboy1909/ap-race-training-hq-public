@@ -11,7 +11,7 @@
   --v-hit: var(--ok); --v-hold: var(--warn); --v-repeat: var(--danger); --v-logged: var(--text-muted);
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-8: 48px;
   --r-s: 10px; --r-m: 14px; --r-l: 22px; --r-xl: 28px; --r-pill: 999px;
-  --fs-xs: 12px; --fs-s: 14px; --fs-m: 16px; --fs-l: 19px; --fs-xl: 24px;
+  --fs-xs: 12px; --fs-s: 13px; --fs-m: 15px; --fs-l: 18px; --fs-xl: 22px;
   --font-body: 'Inter', system-ui, sans-serif; --font-head: 'Outfit', system-ui, sans-serif;
   --th-fg: #7C8794; --tap: 44px; --nav-h: 56px; --gutter: 20px; --content-max: 560px;
   --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
