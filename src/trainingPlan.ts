@@ -2,7 +2,7 @@ import { reviseFuture } from './buildRevision';
 import { legacyWeeks, type Day, type Week } from './trainingHistory';
 import { CUTOVER, isTravel, seasonDay, seasonSecondary, seasonWeek, travelWindows } from './seasonPlan';
 export { paceGuide, scheduleChangePolicy } from './seasonPlan';
-export const planReviewed = '2026-10-25';
+export const planReviewed = '2026-12-09';
 export const stations = [
  ['SkiErg','1,000 m','Machine resistance chosen individually; no kg prescription'],
  ['Sled push','50 m = 4 × 12.5 m','202 kg TOTAL including sled'],
@@ -35,12 +35,13 @@ function hyrox(n: number, deload: boolean): Partial<Day> {
 export const season = [
  ['Oct 2026','Build for JPM','Shanghai withdrawn (entry refunded). Weekly 5K-pace work for JPM, HYROX kept at race loads for Hong Kong, long runs building for Osaka.'],
  ['1–8 Nov','Race block','JPM all out: beat 25:27 → RMAC 15K as an easy long run.'],
- ['9 Nov–8 Jan','Hong Kong build','Six gym weeks around two hotel weeks at a required minimum, two Doubles simulations, then a 10-day taper.'],
- ['9 Jan','AIA HYROX Hong Kong','Pro Doubles · Worlds qualification attempt.'],
- ['11 Jan–13 Feb','Osaka + Bangkok build','Long runs to 24 km four weeks before Osaka; HYROX held at race loads; Bangkok taper.'],
- ['13 Feb · 28 Feb · 13 Mar','Bangkok → Osaka → Taipei','Second qualification attempt, then finish Osaka strong, then HYROX Taipei 13 days later as a finish-strong race.'],
- ['Mar–Apr','Taipei, then Nagoya','A recovery week, a bridge week to Taipei and a week easy, then a four-week build and taper to HYROX Nagoya on 17 Apr.'],
-  ['Apr–Jun','Recover, then hybrid build','A week easy after Nagoya, then HYROX and speed. Worlds training only with a confirmed slot.'],
+ ['9 Nov–9 Dec','Hong Kong build 1','Guangzhou on 22 Nov (1:08:42, Open Doubles), then Runna runs and hotel training.'],
+ ['10 Dec–8 Jan','Sub-60 block','Two sessions a day, Monday to Friday: Runna run in the morning, strength or HYROX in the afternoon. Simulations on 17 and 22 Dec, checkpoint rehearsal on 31 Dec, taper from 4 Jan.'],
+ ['9 Jan','AIA HYROX Hong Kong','Pro Doubles · first sub-60 attempt.'],
+ ['11 Jan–13 Feb','Marathon, then Bangkok','Hong Kong Marathon on 17 Jan, a recovery week, then two five-double weeks and a taper to Bangkok: second sub-60 attempt.'],
+ ['28 Feb · 13 Mar','Osaka → Taipei','Finish Osaka strong on Runna’s plan, then HYROX Taipei 13 days later as a finish-strong race.'],
+ ['22 Mar–17 Apr','Nagoya build','Four weeks of two-a-day training and a taper to HYROX Nagoya: third sub-60 attempt.'],
+  ['Apr–Jun','Recover, then two-a-day build','A week easy after Nagoya, then the same two-a-day week. Worlds training only with a confirmed slot.'],
 ];
 function second(day: Day): Day['secondary'] {
  if(['REST','RACE','RECOVERY'].includes(day.type)||day.travel) return {title:'No second workout today',items:['Rest, gentle mobility or an easy walk only. Travel, race and recovery days are not double-session days.']};
