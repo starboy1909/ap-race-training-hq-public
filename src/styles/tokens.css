@@ -9,7 +9,7 @@
   --type-long: #4f9a8a; --type-race: #ef7474; --type-recovery: #a7b7bd; --type-rest: #5b6b70; --type-optional: #8a9aa0;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-8: 48px;
   --r-s: 6px; --r-m: 10px; --r-l: 16px; --r-pill: 999px;
-  --fs-xs: 11px; --fs-s: 13px; --fs-m: 15px; --fs-l: 18px; --fs-xl: 24px; --fs-2xl: clamp(28px, 7vw, 40px);
+  --fs-xs: 12px; --fs-s: 14px; --fs-m: 17px; --fs-l: 18px; --fs-xl: 24px; --fs-2xl: clamp(28px, 7vw, 40px);
   --font-body: 'DM Sans', system-ui, sans-serif; --font-head: 'Space Grotesk', system-ui, sans-serif;
   --tag-bg: #263330; --tag-fg: #cae5b3; --tag-border: #405849; --callout-bg: #1a2427; --form-bg: #192326; --toast-bg: #293f2a; --th-fg: #b1c690; --row-hover: #1a2326; --input-border: #4c6068;
   --nav-h: 56px; --safe-b: env(safe-area-inset-bottom, 0px); --content-max: 1280px; --tap: 44px;

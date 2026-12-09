@@ -7,7 +7,7 @@ const ICONS: Record<Tab, string> = {
   races: 'M5 21V4 M5 4h12l-2 4 2 4H5',
   more: 'M5 12h.01 M12 12h.01 M19 12h.01',
 };
-const LABELS: Record<Tab, string> = { today: 'Today', calendar: 'Calendar', profile: 'Profile', races: 'Races', more: 'More' };
+const LABELS: Record<Tab, string> = { today: 'Today', calendar: 'Week', profile: 'Progress', races: 'Races', more: 'More' };
 
 export function Nav({ current }: { current: Tab }) {
   return <nav className="nav" aria-label="Main navigation">{(Object.keys(LABELS) as Tab[]).map(tab =>
