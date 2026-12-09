@@ -8,7 +8,7 @@ const firstItem = (day: Day, test: (label: string) => boolean) => day.blocks?.fi
 export function targetLine(day: Day): string {
   const t = day.type;
   if (t === 'QUALITY' || t === 'RACE' || t === 'HYROX') {
-    const main = firstItem(day, l => /MAIN SET|ROUNDS|RACE PLAN|SHARPEN|FULL SIMULATION|RUN IT AS TRAINING|TREADMILL/.test(l));
+    const main = firstItem(day, l => /MAIN SET|ROUNDS|RACE PLAN|SHARPEN|FULL SIMULATION|RUN IT AS TRAINING|TREADMILL|SLEDS|ROXZONE/.test(l));
     if (main) return main;
   }
   if (t === 'EASY' || t === 'LONG' || t === 'RUN') {

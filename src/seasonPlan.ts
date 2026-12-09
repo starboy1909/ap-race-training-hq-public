@@ -512,13 +512,36 @@ function afternoon(day: Day): Spec | undefined {
   const n = Math.floor((Date.parse(`${iso}T12:00:00Z`) - Date.parse('2026-09-14T12:00:00Z')) / (7 * 86400000));
   return genericPM(DOWS.indexOf(day.dow), n);
 }
+// The planned afternoon session for a day, or undefined when the day has one session.
+// To 9 Dec no travel day had a second session; from 10 Dec only flight days are single.
+function plannedAfternoon(day: Day): Spec | undefined {
+  const pm = day.iso ? afternoon(day) : undefined;
+  if (!pm) return undefined;
+  const away = day.iso! < REFRESH_FROM ? day.travel : isFlightDay(day.iso!);
+  return day.race || away || ['REST', 'RECOVERY'].includes(day.type) ? undefined : pm;
+}
+export function seasonAfternoon(day: Day): Day['pm'] {
+  const pm = plannedAfternoon(day);
+  return pm && { title: pm.title!, type: pm.type!, duration: pm.duration!, rpe: pm.rpe, note: pm.note, blocks: pm.blocks ?? [] };
+}
+// Hotel versions for the site's "Adjust today" (a per-device view; the plan does not change).
+const asLib = (s: Spec) => ({ title: s.title!, kind: s.type!, duration: s.duration!, rpe: s.rpe, blocks: s.blocks ?? [] });
+export const hotelLibrary = {
+  lower: asLib(hotel.strengthA()), upper: asLib(hotel.upper()), hyrox: asLib(hotel.hyrox()),
+  light: asLib({ title: 'Hotel light · bike + trunk', type: 'HYROX', duration: '25 min', rpe: '4', blocks: [block('EASY', ['Easy bike or treadmill walk 10 min.', 'Goblet squat 2 × 10, light · dumbbell thrusters 2 × 10, light.', 'Dead bug 2 × 8/side · side plank 2 × 30 sec/side. 5 min hips and ankles.'])] }),
+};
+// Headline numbers for the sub-60 strip: part, target, Guangzhou.
+export const sub60Summary = [
+  ['Runs', '4:22/km', '4:55/km'],
+  ['Stations', '21:30', '25:07'],
+  ['Roxzone', '3:30', '4:19'],
+];
 export function seasonSecondary(day: Day): Day['secondary'] {
   const single = { title: 'No second workout today', items: ['One session today. Rest, food and sleep are the work.'] };
-  const pm = day.iso ? afternoon(day) : undefined;
-  if (pm) {
-    // To 9 Dec no travel day had a second session; from 10 Dec only flight days are single.
-    const away = day.iso! < REFRESH_FROM ? day.travel : isFlightDay(day.iso!);
-    if (day.race || away || ['REST', 'RECOVERY'].includes(day.type)) return single;
+  const has = day.iso ? afternoon(day) : undefined;
+  const pm = plannedAfternoon(day);
+  if (has) {
+    if (!pm) return single;
     const after = ['EASY', 'QUALITY', 'LONG'].includes(day.type) ? 'the run' : 'the morning session';
     return { title: `Afternoon · ${pm.title} · ${pm.duration}`, items: [`At least 6 hours after ${after}, with a full meal in between.`, ...(pm.note ? [pm.note] : []), ...(pm.blocks ?? []).map(b => `${b.label}: ${b.items.join(' ')}`)] };
   }

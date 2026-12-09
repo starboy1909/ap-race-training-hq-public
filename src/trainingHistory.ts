@@ -2,6 +2,7 @@ export type Day = {
   id: string;
   iso?: string;
   secondary?: { title: string; items: string[] };
+  pm?: { title: string; type: string; duration: string; rpe?: string; note?: string; blocks: { label: string; items: string[] }[] };
   date: string;
   dow: string;
   title: string;

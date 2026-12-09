@@ -1,6 +1,6 @@
 import { reviseFuture } from './buildRevision';
 import { legacyWeeks, type Day, type Week } from './trainingHistory';
-import { CUTOVER, isTravel, seasonDay, seasonSecondary, seasonWeek, travelWindows } from './seasonPlan';
+import { CUTOVER, isTravel, seasonAfternoon, seasonDay, seasonSecondary, seasonWeek, travelWindows } from './seasonPlan';
 export { paceGuide, scheduleChangePolicy } from './seasonPlan';
 export const planReviewed = '2026-12-09';
 export const stations = [
@@ -63,7 +63,7 @@ export function buildPlan(): Week[] {
    const head={id:`S${19+n}-${dow}`,iso,date:date.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).toUpperCase(),dow:['MON','TUE','WED','THU','FRI','SAT','SUN'][dow]};
    if(iso>=CUTOVER){
     const day:Day={...head,title:'',type:'EASY',duration:'',rpe:'',...seasonDay(iso,dow,start,n),travel};
-    day.secondary=seasonSecondary(day);days.push(day);continue;
+    day.secondary=seasonSecondary(day);const pm=seasonAfternoon(day);if(pm)day.pm=pm;days.push(day);continue;
    }
    // Published prescriptions up to CUTOVER, preserved unchanged.
    let spec:Partial<Day>;
