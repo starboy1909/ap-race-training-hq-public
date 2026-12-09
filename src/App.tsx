@@ -19,11 +19,14 @@ import { todayIso, dateOf } from './lib/dates.ts';
 import { readJson, writeJson, download } from './lib/storage.ts';
 import { isSnapshotFile, mergeSnapshot, mergeBackup } from './lib/backup.ts';
 import { findWeekForDate, indexLogsByDate } from './lib/calendar.ts';
+import type { AdjustKind } from './lib/adjust.ts';
 import type { Completion, StrengthEntry, ManualLog, Snapshot } from './lib/types.ts';
 import './styles.css';
 
 // Storage keys live here on purpose: scripts/verify-training-plan.mjs reads this file for them.
 const keys = ['rmr_completed_v4', 'ap_training_checkins_v1', 'ap_training_sessions_v1', 'ap_private_garmin_v1', 'ap_marathon_branch_v1'];
+// "Adjust this day": a per-device view of one day, keyed by date. Not part of the plan or the backup.
+const ADJUST_KEY = 'ap_adjust_v1';
 
 export default function App() {
   const today = todayIso();
@@ -39,6 +42,12 @@ export default function App() {
   const [logs, setLogs] = useState<ManualLog[]>(() => readJson(keys[2], []));
   const [snapshot, setSnapshot] = useState<Snapshot>(() => readJson(keys[3], {}));
   const [message, setMessage] = useState('');
+  const [adjust, setAdjust] = useState<Record<string, AdjustKind[]>>(() => readJson(ADJUST_KEY, {}));
+  const raceIsos = useMemo(() => days.filter(d => d.race && d.iso).map(d => d.iso!), [days]);
+  function adjustDay(iso: string, kinds: AdjustKind[]) {
+    const next = Object.fromEntries(Object.entries({ ...adjust, [iso]: kinds }).filter(([d, k]) => d >= today && k.length));
+    writeJson(ADJUST_KEY, next); setAdjust(next);
+  }
   const [recordView, setRecordView] = useState('sessions');
   const index = useMemo(() => indexLogsByDate(completions as Completion[], strengthLog as StrengthEntry[], logs), [logs]);
 
@@ -72,8 +81,8 @@ export default function App() {
     <Header today={today} nextRace={nextRace} reviewed={planReviewed} />
     <Nav current={route.tab} />
     <Toast message={message} onClose={() => setMessage('')} />
-    {route.tab === 'today' && <Today today={today} day={todayDay} week={todayDay && findWeekForDate(weeks, today)} days={days} nextRace={nextRace} completed={completed} index={index} onToggle={toggle} />}
-    {route.tab === 'calendar' && <Calendar weeks={weeks} today={today} routeDate={route.date} completed={completed} index={index} onToggle={toggle} navigate={navigate} />}
+    {route.tab === 'today' && <Today today={today} day={todayDay} week={todayDay && findWeekForDate(weeks, today)} days={days} nextRace={nextRace} completed={completed} index={index} onToggle={toggle} adjust={adjust[today] ?? []} onAdjust={kinds => adjustDay(today, kinds)} raceIsos={raceIsos} />}
+    {route.tab === 'calendar' && <Calendar weeks={weeks} today={today} routeDate={route.date} completed={completed} index={index} onToggle={toggle} adjust={adjust} onAdjust={adjustDay} raceIsos={raceIsos} navigate={navigate} />}
     {route.tab === 'profile' && <Profile sub={route.sub} today={today} weeks={weeks} days={days} index={index} strength={strengthLog as StrengthEntry[]} />}
     {route.tab === 'races' && <Races today={today} />}
     {route.tab === 'more' && !route.sub && <More />}

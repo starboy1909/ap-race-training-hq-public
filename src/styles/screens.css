@@ -10,3 +10,39 @@
 .more-index a b { display: block; font-family: var(--font-head); font-size: var(--fs-l); }
 .more-index a span { color: var(--text-muted); font-size: var(--fs-s); }
 .results-anchor { scroll-margin-top: 80px; }
+
+/* Two sessions a day */
+.session-grid { display: grid; gap: var(--s-3); margin: var(--s-3) 0; }
+@media (min-width: 900px) { .session-grid.two { grid-template-columns: 1fr 1fr; align-items: start; } }
+.session { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--type, var(--border-strong)); border-radius: var(--r-m); padding: var(--s-4); min-width: 0; }
+.session.is-done { border-color: var(--border); border-left-color: var(--ok); }
+.session .slot { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 1.5px; color: var(--text-muted); }
+.session h3 { margin: 0; font-size: var(--fs-xl); letter-spacing: -.5px; overflow-wrap: anywhere; }
+.session .target { margin: 6px 0 4px; }
+.session .muted { margin: 0; }
+.session details { margin-top: var(--s-2); }
+.session summary { min-height: var(--tap); display: flex; align-items: center; color: var(--accent); font-weight: 600; font-size: var(--fs-s); }
+.session .workout-block:last-child { margin-bottom: 0; }
+.selected-day .dateline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--text-muted); font-size: var(--fs-s); margin-top: var(--s-3); }
+.day-row .pm-line { color: var(--text-2); }
+
+/* Sub-60 strip */
+.sub60 { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-m); padding: var(--s-4); margin: var(--s-3) 0; }
+.sub60-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.sub60-head .eyebrow { margin: 0; }
+.sub60-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); margin: var(--s-3) 0 var(--s-2); }
+.sub60-tiles > div { background: var(--surface-2); border-radius: var(--r-s); padding: 10px 12px; min-width: 0; }
+.sub60-tiles small { display: block; font-size: 10px; letter-spacing: 1px; }
+.sub60-tiles b { display: block; font-family: var(--font-head); font-size: clamp(18px, 5.4vw, 26px); color: var(--accent); line-height: 1.2; margin: 2px 0; }
+.sub60-tiles span { display: block; font-size: var(--fs-xs); color: var(--text-muted); }
+.sub60 > .muted { margin: 0; }
+
+/* Adjust this day */
+.adjust { border: 1px dashed var(--border-strong); border-radius: var(--r-m); padding: var(--s-3) var(--s-4); margin: var(--s-3) 0; }
+.adjust .eyebrow { margin: 0 0 8px; color: var(--text-muted); }
+.adjust-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.adjust-row button { padding: 8px 14px; border-radius: var(--r-pill); font-size: var(--fs-s); }
+.adjust .muted { margin: 8px 0 0; }
+.adjust-note { margin: 8px 0 0; font-size: var(--fs-s); color: var(--warn); }
+.strip-day .bars { display: flex; gap: 2px; width: 70%; margin-top: 2px; }
+.strip-day .bars .bar { flex: 1; width: auto; margin-top: 0; }

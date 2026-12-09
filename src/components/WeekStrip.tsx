@@ -18,9 +18,9 @@ export function WeekStrip({ week, today, selected, completed, index, onSelect, o
     <button className="ghost strip-arrow" onClick={onPrev} aria-label="Previous week">‹</button>
     <div className="strip-days">{week.days.map((d: Day) => {
       const iso = dateOf(d); const status = dayStatus(d, completed, index); const travel = !!d.travel;
-      return <button key={d.id} className={`strip-day${iso === selected ? ' selected' : ''}${iso === today ? ' today' : ''}${travel ? ' travel' : ''}`} onClick={() => onSelect(iso)} aria-pressed={iso === selected} aria-label={`${d.dow} ${d.date}: ${d.title}${status.includes('done') ? ', done' : ''}${status.includes('logged') ? ', logged' : ''}`}>
+      return <button key={d.id} className={`strip-day${iso === selected ? ' selected' : ''}${iso === today ? ' today' : ''}${travel ? ' travel' : ''}`} onClick={() => onSelect(iso)} aria-pressed={iso === selected} aria-label={`${d.dow} ${d.date}: ${d.title}${d.pm ? `, then ${d.pm.title}` : ''}${status.includes('done') ? ', done' : ''}${status.includes('logged') ? ', logged' : ''}`}>
         <span className="dow">{d.dow.slice(0, 1)}</span><span className="num">{d.date.split(' ')[0]}</span>
-        <span className="bar" style={{ background: typeColour(d.type) }} />
+        <span className="bars"><span className="bar" style={{ background: typeColour(d.type) }} />{d.pm && <span className="bar" style={{ background: typeColour(d.pm.type) }} />}</span>
         <span className="marks">{status.includes('done') && <span className="tick">✓</span>}{status.includes('logged') && <span className="dot" />}{d.race && <span className="flag">⚑</span>}</span>
       </button>;
     })}</div>

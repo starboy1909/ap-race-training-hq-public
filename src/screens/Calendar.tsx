@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
-import { DayDetail } from '../components/DayDetail.tsx';
+import { DaySessions } from '../components/DaySessions.tsx';
+import { adjustLocked, type AdjustKind } from '../lib/adjust.ts';
 import { DayRow } from '../components/DayRow.tsx';
 import { WeekStrip } from '../components/WeekStrip.tsx';
 import { WeekHeader } from '../components/WeekHeader.tsx';
 import { Logged } from '../components/Logged.tsx';
 import { TypePill } from '../components/TypePill.tsx';
-import { targetLine } from '../lib/targets.ts';
 import { dateOf } from '../lib/dates.ts';
 import { findWeekForDate } from '../lib/calendar.ts';
 import type { Week, LoggedEntry, Route } from '../lib/types.ts';
 
-type Props = { weeks: Week[]; today: string; routeDate?: string; completed: Record<string, boolean>; index: Map<string, LoggedEntry[]>; onToggle: (id: string) => void; navigate: (r: Route, opts?: { replace?: boolean }) => void };
+type Props = { weeks: Week[]; today: string; routeDate?: string; completed: Record<string, boolean>; index: Map<string, LoggedEntry[]>; onToggle: (id: string) => void; adjust: Record<string, AdjustKind[]>; onAdjust: (iso: string, kinds: AdjustKind[]) => void; raceIsos: string[]; navigate: (r: Route, opts?: { replace?: boolean }) => void };
 
-export function Calendar({ weeks, today, routeDate, completed, index, onToggle, navigate }: Props) {
+export function Calendar({ weeks, today, routeDate, completed, index, onToggle, adjust, onAdjust, raceIsos, navigate }: Props) {
   const first = dateOf(weeks[0].days[0]), last = dateOf(weeks[weeks.length - 1].days[6]);
   const initial = routeDate ?? (today >= first && today <= last ? today : last);
   const [selected, setSelected] = useState(initial);
@@ -26,8 +26,8 @@ export function Calendar({ weeks, today, routeDate, completed, index, onToggle, 
     <div className="section-head"><div><p className="eyebrow">CALENDAR</p><h2>{week.label} · {week.dates}</h2></div><button onClick={() => select(today)}>Today</button></div>
     <WeekStrip week={week} today={today} selected={selected} completed={completed} index={index} onSelect={select} onPrev={() => goWeek(-1)} onNext={() => goWeek(1)} />
     <WeekHeader week={week} completed={completed} index={index} />
-    <div className="day-card selected-day"><div className="selected-head"><div className="dateline"><span>{day.dow} {day.date}</span><TypePill type={day.type} /></div><h3>{day.title}</h3><p className="target">{targetLine(day)}</p><p className="muted">{day.duration} · RPE {day.rpe}</p></div>
-      <DayDetail day={day} completed={completed} onToggle={onToggle} />
+    <div className="selected-day"><div className="dateline"><span>{day.dow} {day.date}</span><TypePill type={day.type} />{day.pm && <span className="tag">TWO SESSIONS</span>}{day.travel && <span className="tag">AWAY</span>}</div>
+      <DaySessions day={day} completed={completed} onToggle={onToggle} open={selected === today} adjust={adjust[selected]} onAdjust={selected >= today ? kinds => onAdjust(selected, kinds) : undefined} locked={adjustLocked(day, raceIsos)} />
       {(index.get(selected)?.length ?? 0) > 0 && <Logged entries={index.get(selected)!} title="Logged this day" />}
     </div>
     <div className="day-list">{week.days.map(d => <DayRow key={d.id} day={d} completed={completed} index={index} selected={dateOf(d) === selected} onSelect={select} />)}</div>

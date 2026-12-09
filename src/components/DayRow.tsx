@@ -7,7 +7,7 @@ export function DayRow({ day, completed, index, selected, onSelect }: { day: Day
   const status = dayStatus(day, completed, index); const km = dayPlannedKm(day);
   return <button className={`day-row${selected ? ' selected' : ''}`} onClick={() => onSelect(dateOf(day))} aria-pressed={selected}>
     <span className="date">{day.dow}<b>{day.date}</b></span>
-    <span className="day-name"><b>{day.title}</b><small>{day.duration} · RPE {day.rpe}{km ? ` · ${km} km` : ''}{status.includes('done') ? ' · done' : ''}{status.includes('logged') ? ' · logged' : ''}</small></span>
+    <span className="day-name"><b>{day.title}</b><small>{day.duration} · RPE {day.rpe}{km ? ` · ${km} km` : ''}{status.includes('done') ? ' · done' : ''}{status.includes('logged') ? ' · logged' : ''}</small>{day.pm && <small className="pm-line">Afternoon · {day.pm.title}{completed[day.id + '-secondary'] ? ' · done' : ''}</small>}</span>
     <TypePill type={day.type} />
   </button>;
 }
