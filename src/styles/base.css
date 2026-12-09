@@ -23,7 +23,7 @@ li { margin: 8px 0; color: var(--text-2); }
 label { font-size: 12px; color: var(--text-muted); display: block; }
 input, select, textarea { display: block; width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--input-border); padding: 10px; border-radius: var(--r-s); margin-top: 6px; min-height: var(--tap); }
 textarea { resize: vertical; }
-.app-shell { max-width: var(--content-max); margin: auto; padding: 12px 20px calc(var(--nav-h) + var(--safe-b) + 32px); }
+.app-shell { max-width: var(--content-max); margin: auto; padding: 0 max(20px, var(--safe-r)) calc(var(--nav-h) + var(--safe-b) + 32px) max(20px, var(--safe-l)); }
 .eyebrow { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 2px; color: var(--accent); margin: 0 0 6px; }
 .muted { font-size: var(--fs-s); color: var(--text-muted); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

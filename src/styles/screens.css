@@ -155,3 +155,72 @@ details.fold:last-of-type { border-bottom: 1px solid var(--border); }
 .steps .sub li { border: 0; padding: 0 0 0 14px; position: relative; }
 .steps .sub li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
 .metric-grid p { font-size: var(--fs-s); }
+
+/* ---------- Home-screen app pass (Dec 2026) ---------- */
+/* Top bar: clears the status bar and the Dynamic Island, stays put while the page scrolls. */
+.topbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 4px; min-height: calc(var(--safe-t) + 52px); padding: var(--safe-t) max(20px, var(--safe-r)) 0 max(20px, var(--safe-l)); margin: 0 calc(-1 * max(20px, var(--safe-r))) 0 calc(-1 * max(20px, var(--safe-l))); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.topbar h1 { flex: 1; min-width: 0; font-size: 19px; letter-spacing: -.3px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .back { margin-left: -14px; flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 30px; line-height: 1; color: var(--text); text-decoration: none; }
+.save-message { top: calc(var(--safe-t) + 60px); }
+@media (max-width: 759px) {
+  section { padding: var(--s-4) 0; }
+  section > .eyebrow:first-child, .section-head .eyebrow, .fold-solo > h2 { display: none; }
+}
+.fold-solo > :first-child { margin-top: 0; }
+.sheet { max-height: calc(100dvh - var(--safe-t) - 12px); height: calc(100dvh - var(--safe-t) - 12px); }
+.sheet.small { height: auto; }
+.sheet-body { padding-left: max(20px, var(--safe-l)); padding-right: max(20px, var(--safe-r)); }
+
+/* Today: one thing at a time */
+.hero { display: grid; gap: 6px; background: var(--surface); border-radius: 20px; padding: 20px; border-top: 4px solid var(--type); }
+.hero .slot { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); }
+.hero .slot i { width: 10px; height: 10px; border-radius: 50%; background: var(--type); }
+.hero .slot em { font-style: normal; color: var(--warn); letter-spacing: .4px; }
+.hero > b { font-family: var(--font-head); font-size: clamp(26px, 7.4vw, 34px); line-height: 1.12; letter-spacing: -.8px; overflow-wrap: anywhere; }
+.hero .target { color: var(--accent); font-size: 19px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hero .meta { font-size: var(--fs-s); color: var(--text-muted); }
+.hero-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-top: 10px; }
+.hero-actions .primary { min-height: 52px; border-radius: var(--r-pill); font-size: var(--fs-m); }
+.hero-actions .tick { width: 52px; height: 52px; }
+.mini { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-radius: var(--r-m); padding: 10px 8px; min-height: 56px; color: var(--text); }
+.mini > i { width: 10px; height: 10px; border-radius: 50%; background: var(--type); }
+.mini span { display: grid; min-width: 0; font-size: var(--fs-m); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini small { font-size: var(--fs-xs); letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+.mini em { font-style: normal; font-size: 22px; color: var(--text-muted); }
+.mini.is-done em { color: var(--ok); font-weight: 700; }
+.all-done { font-family: var(--font-head); font-size: var(--fs-l); color: var(--ok); margin: 0 0 var(--s-3); }
+.today .week-row { margin-top: var(--s-5); }
+
+/* Week: one line per day */
+.week-screen .section-head { flex-wrap: nowrap; }
+.day-head { grid-template-columns: 40px auto minmax(0, 1fr) auto; gap: 10px; min-height: 56px; padding: 8px 4px; }
+.day-head .dots { display: flex; gap: 3px; width: 22px; }
+.day-head .dots i { width: 8px; height: 8px; border-radius: 50%; }
+.day-head .day-name { display: block; font-size: var(--fs-m); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day.is-rest .day-name { color: var(--text-muted); }
+.day.open .day-name { font-weight: 600; white-space: normal; }
+.day-head .state { min-width: 28px; text-align: right; font-size: var(--fs-s); font-weight: 700; color: var(--ok); }
+.day-body { padding: 4px 0 var(--s-4); }
+
+/* More: a menu by name */
+.menu-group h3 { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin: var(--s-5) 4px 6px; }
+.menu-group:first-of-type h3 { margin-top: var(--s-2); }
+.menu { background: var(--surface); border-radius: var(--r-l); overflow: hidden; }
+.menu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 16px; color: var(--text); text-decoration: none; font-size: var(--fs-m); border-top: 1px solid var(--border); }
+.menu a:first-child { border-top: 0; }
+.menu a i { font-style: normal; font-size: 22px; color: var(--text-muted); }
+.version { margin-top: var(--s-6); display: grid; gap: 10px; justify-items: start; }
+@media (min-width: 760px) { .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; align-items: start; } .more > .eyebrow, .more > h2, .more > .version { grid-column: 1 / -1; } }
+
+/* Races: one row per race */
+.race-list { border-top: 1px solid var(--border); margin-bottom: var(--s-4); }
+details.race { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 0; margin: 0; }
+.race summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 10px 4px; list-style: none; }
+.race summary::-webkit-details-marker { display: none; }
+.race summary span { display: grid; gap: 2px; min-width: 0; }
+.race summary b { font-family: var(--font-head); font-size: var(--fs-m); line-height: 1.25; }
+.race summary small { font-size: var(--fs-s); }
+.race summary em { font-style: normal; font-family: var(--font-head); font-size: var(--fs-l); color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.race-body { padding: 0 4px var(--s-4); display: grid; gap: 6px; justify-items: start; }
+.race-body p { margin: 0; }
+.file-button { margin: 0; min-height: 48px; display: inline-flex; align-items: center; }
