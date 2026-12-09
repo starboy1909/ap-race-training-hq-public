@@ -1,15 +1,17 @@
-import { useState, type ReactNode } from 'react';
-import { SessionRow, SessionSheet, SessionHero, SessionLine } from './SessionCard.tsx';
+import { useState } from 'react';
+import { SessionHero, SessionCard, SessionPill, SessionSheet } from './SessionCard.tsx';
 import { Sheet } from './Sheet.tsx';
+import { Icon } from './Icon.tsx';
 import { sessionsOf } from '../lib/sessions.ts';
 import { ADJUSTMENTS, applyAdjust, type AdjustKind } from '../lib/adjust.ts';
 import { hotelLibrary } from '../seasonPlan';
 import type { Day } from '../lib/types.ts';
 
-type Props = { day: Day; completed: Record<string, boolean>; onToggle: (id: string) => void; adjust?: AdjustKind[]; onAdjust?: (kinds: AdjustKind[]) => void; locked?: string; adjustLabel?: string; extra?: ReactNode; focus?: boolean };
+type Props = { day: Day; view: 'today' | 'week'; completed: Record<string, boolean>; onToggle: (id: string) => void; adjust?: AdjustKind[]; onAdjust?: (kinds: AdjustKind[]) => void; locked?: string };
 
-// The day as one or two session rows. Detail and the per-device "Adjust" choices open in a sheet.
-export function DaySessions({ day, completed, onToggle, adjust = [], onAdjust, locked, adjustLabel = 'Adjust this day', extra, focus }: Props) {
+// A day's sessions. Today: the next one large, the others as cards. Week: one coloured bar each.
+// Tapping any of them opens the full session; the per-device "Adjust" choices open from there or from Today.
+export function DaySessions({ day, view, completed, onToggle, adjust = [], onAdjust, locked }: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const planned = sessionsOf(day);
   const active = locked ? [] : adjust;
@@ -20,27 +22,27 @@ export function DaySessions({ day, completed, onToggle, adjust = [], onAdjust, l
   const labelOf = (i: number) => sessions.length > 1 ? (i === 0 ? 'Morning' : 'Afternoon') : day.race ? 'Race' : day.type === 'REST' ? 'Rest' : 'Session';
   const shown = sessions.findIndex(s => s.id === open);
   const canAdjust = !!onAdjust && !locked;
-  // Focus (Today): the next unticked session is large; the other is one line. All done: every session is a line.
-  const next = focus ? sessions.findIndex(s => s.kind !== 'REST' && !completed[s.id]) : -1;
+  const next = sessions.findIndex(s => s.kind !== 'REST' && !completed[s.id]);
   const working = sessions.filter(s => s.kind !== 'REST');
-  return <div className="day-sessions">
-    {focus && working.length > 0 && next < 0 && <p className="all-done">All done today ✓</p>}
-    <div className="session-list">{sessions.map((s, i) => !focus || s.kind === 'REST' ? <SessionRow key={s.id} session={s} label={labelOf(i)} done={!!completed[s.id]} adjusted={active.length > 0} onOpen={() => setOpen(s.id)} onToggle={onToggle} />
-      : i === next ? <SessionHero key={s.id} session={s} label={labelOf(i)} done={false} adjusted={active.length > 0} onOpen={() => setOpen(s.id)} onToggle={onToggle} />
-      : <SessionLine key={s.id} session={s} label={next >= 0 && i > next ? `Later · ${labelOf(i)}` : labelOf(i)} done={!!completed[s.id]} onOpen={() => setOpen(s.id)} />)}</div>
+  return <div className={`day-sessions ${view}`}>
+    {view === 'today' && <>
+      {working.length === 0 && <article className="hero rest"><div className="hero-top"><span className="lab">Today</span><span className="ic"><Icon name="moon" /></span></div><h2>Rest day</h2><p>No training. Walk, eat well, sleep 7–9 hours.</p></article>}
+      {working.length > 0 && next < 0 && <p className="all-done"><Icon name="check" />All done today</p>}
+      {sessions.map((s, i) => s.kind === 'REST' ? null : i === next
+        ? <SessionHero key={s.id} session={s} label={labelOf(i)} done={false} adjusted={active.length > 0} onOpen={() => setOpen(s.id)} onToggle={onToggle} />
+        : <SessionCard key={s.id} session={s} label={labelOf(i)} done={!!completed[s.id]} adjusted={active.length > 0} onOpen={() => setOpen(s.id)} />)}
+      {canAdjust && <button className="quiet" onClick={() => setOpen('adjust')} aria-haspopup="dialog">Adjust today{active.length ? ` · ${active.length} on` : ''}</button>}
+    </>}
+    {view === 'week' && sessions.map(s => <SessionPill key={s.id} session={s} done={!!completed[s.id]} onOpen={() => setOpen(s.id)} />)}
     {notes.map(n => <p className="adjust-note" key={n}>{n}</p>)}
-    {(canAdjust || extra) && <div className="action-row">
-      {canAdjust && <button onClick={() => setOpen('adjust')} aria-haspopup="dialog">{adjustLabel}{active.length ? ` · ${active.length} on` : ''}</button>}
-      {extra}
-    </div>}
-    {optional && <details className="optional"><summary>Optional · {optional.title.replace(/^Optional · /, '')}</summary><ul>{optional.items.map(x => <li key={x}>{x}</li>)}</ul>
+    {optional && view === 'week' && <details className="optional"><summary>Optional · {optional.title.replace(/^Optional · /, '')}</summary><ul>{optional.items.map(x => <li key={x}>{x}</li>)}</ul>
       <label className="inline"><input type="checkbox" checked={!!completed[day.id + '-secondary']} onChange={() => onToggle(day.id + '-secondary')} />Optional session completed</label></details>}
-    {shown >= 0 && <SessionSheet session={sessions[shown]} label={labelOf(shown)} done={!!completed[sessions[shown].id]} onToggle={onToggle} onClose={() => setOpen(null)} />}
-    {open === 'adjust' && onAdjust && <Sheet label={adjustLabel} onClose={() => setOpen(null)} small>
-      <h2>{adjustLabel}</h2>
+    {shown >= 0 && <SessionSheet session={sessions[shown]} label={`${labelOf(shown)}${active.length ? ' · adjusted' : ''}`} done={!!completed[sessions[shown].id]} onToggle={onToggle} onClose={() => setOpen(null)} onAdjust={canAdjust && view === 'week' ? () => setOpen('adjust') : undefined} />}
+    {open === 'adjust' && onAdjust && <Sheet label="Adjust this day" onClose={() => setOpen(null)} small>
+      <h2>Adjust {view === 'today' ? 'today' : 'this day'}</h2>
       <p className="muted">For this day only, saved on this device. The plan and every other day stay as written.</p>
       <div className="adjust-list">{options.map(a => <button key={a.kind} className={adjust.includes(a.kind) ? 'active' : ''} aria-pressed={adjust.includes(a.kind)} onClick={() => flip(a.kind)}><b>{a.label}</b><span>{a.hint}</span></button>)}</div>
-      {adjust.length > 0 && <button className="ghost reset" onClick={() => onAdjust([])}>Reset to plan</button>}
+      {adjust.length > 0 && <button className="quiet" onClick={() => onAdjust([])}>Reset to plan</button>}
     </Sheet>}
   </div>;
 }

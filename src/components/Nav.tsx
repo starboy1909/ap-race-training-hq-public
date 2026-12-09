@@ -1,17 +1,9 @@
+import { Icon } from './Icon.tsx';
 import type { Tab } from '../lib/route.ts';
 
-const ICONS: Record<Tab, string> = {
-  today: 'M4 5h16v15H4z M4 10h16 M8 3v4 M16 3v4 M9 15l2 2 4-4',
-  calendar: 'M4 5h16v15H4z M4 10h16 M8 3v4 M16 3v4 M8 14h2 M12 14h2 M16 14h2',
-  profile: 'M4 19l5-7 4 4 7-10 M4 19h16',
-  races: 'M5 21V4 M5 4h12l-2 4 2 4H5',
-  more: 'M5 12h.01 M12 12h.01 M19 12h.01',
-};
-const LABELS: Record<Tab, string> = { today: 'Today', calendar: 'Week', profile: 'Progress', races: 'Races', more: 'More' };
+const TABS: [Tab, string, string][] = [['today', 'Today', 'today'], ['calendar', 'Week', 'cal'], ['profile', 'Progress', 'chart'], ['races', 'Races', 'flag'], ['more', 'More', 'more']];
 
 export function Nav({ current }: { current: Tab }) {
-  return <nav className="nav" aria-label="Main navigation">{(Object.keys(LABELS) as Tab[]).map(tab =>
-    <a key={tab} href={`#${tab}`} aria-current={current === tab ? 'page' : undefined}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[tab]} /></svg>{LABELS[tab]}
-    </a>)}</nav>;
+  return <nav className="nav" aria-label="Main navigation">{TABS.map(([tab, label, icon]) =>
+    <a key={tab} href={`#${tab}`} aria-current={current === tab ? 'page' : undefined}><Icon name={icon} />{label}</a>)}</nav>;
 }

@@ -4,7 +4,7 @@ import { Fold, Overview } from '../components/Fold.tsx';
 import { BarChart } from '../components/charts/BarChart.tsx';
 import { LineChart } from '../components/charts/LineChart.tsx';
 import { Sparkline } from '../components/charts/Sparkline.tsx';
-import { Sub60Gaps } from '../components/Sub60Strip.tsx';
+import { Sub60Hero, Sub60Rank } from '../components/Sub60.tsx';
 import { roadResults } from '../performanceData';
 import { resultDetails } from '../resultDetails';
 import { raceHistory, singlesStationTrend } from '../hyroxHistory';
@@ -21,6 +21,7 @@ export function Profile({ today, weeks, days, index, strength }: Props) {
   const series = useMemo(() => fitnessSeries(loads, today), [loads, today]);
   const km = useMemo(() => weeklyKmSeries(index, weeks, today, 12), [index, weeks, today]);
   const scores = useMemo(() => scorecard(days, index), [days, index]);
+  const judged = scores.filter(s => s.verdict !== 'logged');
   const counts = basisCounts(loads);
   const last = series[series.length - 1], week = series[Math.max(0, series.length - 8)];
   const delta = (k: 'ctl' | 'atl' | 'tsb') => last && week ? Math.round((last[k] - week[k]) * 10) / 10 : 0;
@@ -28,16 +29,13 @@ export function Profile({ today, weeks, days, index, strength }: Props) {
   const lifts = LIFTS.map(l => ({ lift: l, points: liftSeries(strength, l.key) })).filter(x => x.points.length);
   return <section>
     <Overview>
-      <p className="eyebrow">PROGRESS</p><h2>The gap to sub-60</h2>
-      <p className="muted">Team times in Pro Doubles. Target beside Guangzhou on 22 Nov (1:08:42, Open loads).</p>
-      <Sub60Gaps />
-      <h3>Weekly km</h3>
+      <Sub60Hero />
+      <div className="sec"><h3>Where the time is</h3><span>biggest first</span></div>
+      <Sub60Rank />
+      <div className="sec"><h3>Weekly km</h3><span>band = target</span></div>
       <BarChart title="Weekly km logged against the plan target" unit=" km" bars={km.map(w => ({ label: w.label.replace('W', ''), value: w.actualKm, band: w.planned ? [w.planned.min, w.planned.max] : undefined, highlight: w.mondayIso <= today && today <= w.mondayIso.replace(/\d\d$/, m => String(Number(m) + 6).padStart(2, '0')) }))} />
-      <p className="muted">Bars are run and HYROX km from the log; the shaded band is the week’s target.</p>
-      <h3>Key sessions</h3>
-      {scores.length ? <div className="score-list">{scores.slice(0, 6).map(s => <article key={s.date} className={`score ${s.verdict}`}><span className="pill" style={{ '--type': `var(--v-${s.verdict})` } as React.CSSProperties}>{s.verdict.toUpperCase()}</span><b>{fmtShort(s.date)} · {s.title}</b><span className="meta">Target {s.target} · Actual {s.actual}</span><small>{s.reason}</small></article>)}</div> : <p className="empty">Key sessions appear here once their reps are logged.</p>}
-      <p className="muted">Every rep on target at RPE 7 or less with even splits is a hit. A last rep more than 10 sec/km slower than the first means repeat.</p>
-      <p className="muted gate">Training load, strength lifts and race results are under <a href="#more">More</a>.</p>
+      <div className="sec"><h3>Key sessions</h3><span>hit · hold · repeat</span></div>
+      {judged.length ? <div className="score-list">{judged.slice(0, 6).map(s => <article key={s.date} className={`score ${s.verdict}`}><span className="verdict">{s.verdict}</span><b>{s.title.split(' · ')[0]}</b><small>{fmtShort(s.date)} · target {s.target} · ran {s.actual}</small></article>)}</div> : <p className="empty">Key sessions show here once their rep paces are logged against a pace target.</p>}
     </Overview>
     <Fold name="load" title="Training load" solo>
       <p className="muted">Estimated from the public log (Strava sync, Strong screenshots, manual entries). Not device values; no train-or-rest verdict.</p>

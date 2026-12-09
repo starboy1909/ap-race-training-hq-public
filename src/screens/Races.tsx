@@ -13,7 +13,8 @@ export function Races({ today }: { today: string }) {
   const confirmed = races.filter(r => r.category === 'campaign' && r.status !== 'DONE' && r.priority !== 'INACTIVE' && r.startIso >= today);
   const open = races.filter(r => r.category !== 'campaign' && r.startIso >= today);
   const inactive = races.filter(r => r.priority === 'INACTIVE');
-  return <section><p className="eyebrow">RACES</p><h2>{confirmed.length} races entered</h2>
+  return <section>
+    <div className="sec first"><h3>{confirmed.length} races entered</h3><span>days to go</span></div>
     <div className="race-list">{confirmed.map(r => <RaceRow key={r.name} r={r} today={today} />)}</div>
     {open.length > 0 && <Fold name="open" title={`Not entered · ${open.length} to watch`} open={false}><p className="muted">Dates alone do not mean registration is open. Nothing joins the plan until entry is paid and confirmed.</p><div className="race-list">{open.map(r => <RaceRow key={r.name} r={r} today={today} />)}</div>
       <p className="muted">Road-race scan: <a href="https://fitz.hk/hksports-timetable/" target="_blank" rel="noreferrer">Fitz calendar</a> · <a href="https://joymiles.hk/product/rac10k/" target="_blank" rel="noreferrer">RAC organizer</a>.</p></Fold>}
