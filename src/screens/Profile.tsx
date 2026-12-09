@@ -3,7 +3,7 @@ import { Table } from '../components/Table.tsx';
 import { BarChart } from '../components/charts/BarChart.tsx';
 import { LineChart } from '../components/charts/LineChart.tsx';
 import { Sparkline } from '../components/charts/Sparkline.tsx';
-import { seasonGoals, performanceMarkers, paceGuide, hkRaceModel, A_RACES } from '../seasonPlan';
+import { seasonGoals, performanceMarkers, paceGuide, sub60Model, A_RACES } from '../seasonPlan';
 import { roadResults } from '../performanceData';
 import { resultDetails } from '../resultDetails';
 import { raceHistory, singlesStationTrend } from '../hyroxHistory';
@@ -51,7 +51,7 @@ export function Profile({ sub, today, weeks, days, index, strength }: Props) {
     <h3>Race targets</h3>
     <div className="race-grid">{races.map(r => <article key={r.iso}><span className="tag">{daysBetween(today, r.iso!)} days</span><h4>{r.title.split(' · RACE')[0]}</h4><b>{r.date}</b><p>{r.blocks?.[0]?.items[0]}</p></article>)}</div>
     <Table heads={['Rank', 'Race', 'Target']} rows={seasonGoals} />
-    <h4>Hong Kong Pro Doubles · race model</h4><Table heads={['Part', 'Sub-1:20 model', '24 Oct simulation', 'Focus']} rows={hkRaceModel} />
+    <h4>Sub-60 Pro Doubles · where the time comes from</h4><Table heads={['Part', 'Sub-60', 'Guangzhou 22 Nov', 'How']} rows={sub60Model} />
     <h4>Pace guide</h4><Table heads={['Purpose', 'Pace', 'Execution']} rows={paceGuide} />
     <h4>Performance markers</h4><Table heads={['Marker', 'Now', 'Target', 'How the plan gets there']} rows={performanceMarkers} />
     <h3>Strength · top set per lift</h3>

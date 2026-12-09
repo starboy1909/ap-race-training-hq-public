@@ -9,7 +9,7 @@ const rd=new URL('../.race-verification.mjs',import.meta.url).pathname;
 await build({entryPoints:['src/raceData.ts'],bundle:true,platform:'node',format:'esm',outfile:rd,logLevel:'error'});
 try {
  const {buildPlan}=await import(target);
- const {A_RACES,RACE_DATES,CUTOVER,trackWindows,runnaPlan,PM}=await import(sm);
+ const {A_RACES,RACE_DATES,CUTOVER,trackWindows,runnaPlan,PM,isFlightDay,REFRESH_FROM}=await import(sm);
  const weeks=buildPlan();const future=weeks.flatMap(w=>w.days).filter(d=>d.iso);
  const byIso=Object.fromEntries(future.map(d=>[d.iso,d]));
  const shift=(iso,n)=>new Date(Date.parse(iso+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -22,7 +22,7 @@ try {
  assert.equal(future.length,273);assert.equal(future.at(-1).iso,'2027-06-13');
  assert.equal(new Set(future.map(d=>d.id)).size,future.length);
  for(let i=1;i<future.length;i++)assert.equal(Date.parse(future[i].iso)-Date.parse(future[i-1].iso),86400000);
- for(const d of future){assert.ok(d.blocks?.length,d.iso);assert.ok(d.secondary,d.iso);if(d.type==='RACE'||d.travel)assert.match(d.secondary.title,/No second/,d.iso);}
+ for(const d of future){assert.ok(d.blocks?.length,d.iso);assert.ok(d.secondary,d.iso);if(d.type==='RACE'||isFlightDay(d.iso)||(d.travel&&d.iso<REFRESH_FROM))assert.match(d.secondary.title,/No second/,d.iso);}
  const sep=weeks.find(w=>w.id==='S19');assert.equal(sep.days[0].id,'S19-0');assert.equal(sep.days[2].type,'QUALITY');
 
  // History before the cutover is unchanged
@@ -58,11 +58,21 @@ try {
   if(!r.changed)assert.ok(d.title.endsWith(`${r.km} km`)&&d.blocks[0].label.startsWith('RUNNA'),`site does not show the Runna run: ${iso}`);
  }
  assert.ok(!JSON.stringify(runnaPlan).includes('runna.com'),'no Runna links in the mirror');
- for(const iso of Object.keys(PM)){const d=byIso[iso];
-  assert.ok(!d.race&&!d.travel&&!['REST','RECOVERY'].includes(d.type),`afternoon session on a race, travel or rest day: ${iso}`);
-  assert.match(d.secondary.title,/^Afternoon/,`afternoon session missing: ${iso}`);
-  for(const race of [RACE_DATES.hongKong,RACE_DATES.bangkok,RACE_DATES.taipei,RACE_DATES.nagoya])for(let i=1;i<=5;i++)if(shift(race,-i)===iso)assert.ok(!/simulation|rounds/.test(PM[iso].title),`hard HYROX afternoon ${i} days before ${race}`);}
- for(const w of weeks){const doubles=w.days.filter(d=>d.secondary?.title.startsWith('Afternoon')).length;assert.ok(doubles<=(w.days[0].iso<'2027-01-04'?2:3),`too many double days in week of ${w.days[0].iso}`);}
+ // Afternoon sessions (approved 9 Dec): up to five double days a week, Monday to Friday; never on a race day, a flight day,
+ // a rest day or the two days before a race; nothing hard (simulation, rounds, sleds and ergs) in the five days before a HYROX race.
+ const hard=/simulation|rounds|Sleds \+ ergs/;
+ for(const iso of Object.keys(PM))assert.match(byIso[iso].secondary.title,/^Afternoon/,`afternoon session missing: ${iso}`);
+ const doublesOf=w=>w.days.filter(d=>d.secondary?.title.startsWith('Afternoon'));
+ for(const d of future.filter(d=>d.secondary.title.startsWith('Afternoon'))){const iso=d.iso;
+  assert.ok(!d.race&&!isFlightDay(iso)&&!(d.travel&&iso<REFRESH_FROM)&&!['REST','RECOVERY'].includes(d.type),`afternoon session on a race, flight or rest day: ${iso}`);
+  if(iso>=REFRESH_FROM)assert.ok(!['SAT','SUN'].includes(d.dow),`afternoon session at the weekend: ${iso}`);
+  for(const race of Object.values(RACE_DATES))for(let i=1;i<=2;i++)assert.notEqual(shift(race,-i),iso,`afternoon session ${i} days before the race on ${race}`);
+  for(const race of [RACE_DATES.hongKong,RACE_DATES.bangkok,RACE_DATES.taipei,RACE_DATES.nagoya])for(let i=1;i<=5;i++)if(shift(race,-i)===iso)assert.ok(!hard.test(d.secondary.title),`hard HYROX afternoon ${i} days before ${race}`);}
+ for(const w of weeks){const n=doublesOf(w).length;assert.ok(n<=(w.days[0].iso<'2026-12-07'?2:5),`too many double days in week of ${w.days[0].iso}`);}
+ for(const m of ['2026-12-14','2026-12-28','2027-01-25','2027-02-01','2027-03-22','2027-03-29'])assert.ok(doublesOf(weeks.find(w=>w.days[0].iso===m)).length>=4,`sub-60 build week of ${m} needs at least four double days`);
+ for(const iso of ['2026-12-17','2026-12-22'])assert.match(byIso[iso].secondary.title,/simulation/,`sub-60 simulation missing on ${iso}`);
+ assert.match(byIso['2026-12-31'].secondary.title,/rehearsal/,'31 Dec checkpoint rehearsal missing');
+ assert.ok(byIso[RACE_DATES.hongKong].blocks[0].label.includes('SUB-60'),'Hong Kong race plan is the sub-60 attempt');
 
  // Track option: only on key runs, never on travel days, always inside a listed open window from 19:00
  const toMin=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
