@@ -809,5 +809,63 @@
     "maxHr": 150,
     "pace": "5:45/km",
     "note": "Long run moved from Saturday (Runna: 19 km): 16 of 19 km. Every km 5:36–5:52, heart rate 132–147, no fade. One 16 min stop after km 11."
+  },
+  {
+    "date": "2026-12-07",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 5.5 km",
+    "title": "Morning Run (treadmill)",
+    "distanceKm": 7.24,
+    "time": "1:00:01",
+    "avgHr": 150,
+    "maxHr": 169,
+    "pace": "8:17/km",
+    "note": "Six 5-min run blocks (5.2 km) at 5:44–6:01/km with walking between. Four of six blocks faster than Runna's 5:55 limit. Heart rate 142 → 161 across the blocks, above 150 in five of six."
+  },
+  {
+    "date": "2026-12-10",
+    "type": "hyrox",
+    "source": "strava",
+    "planned": "Treadmill HYROX · 5 rounds",
+    "title": "Morning Run (treadmill) · HYROX rounds",
+    "distanceKm": 6.01,
+    "time": "1:00:17",
+    "avgHr": 134,
+    "maxHr": 166,
+    "reps": "1@5:59 1@4:58 1@5:17 1@5:40 1@5:46",
+    "stations": "4 station blocks of 6:29–7:47 after runs 2–5 (exercises not recorded)",
+    "note": "Target 5:05–5:25/km: two of five runs on target. Run 2 too fast (4:58), runs 4–5 faded to 5:40–5:46. No station block after run 1."
+  },
+  {
+    "date": "2026-12-10",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Hotel upper + trunk",
+    "title": "Morning Weight Training · upper + trunk",
+    "time": "57:56",
+    "note": "Incline bench 40 kg × 12, 50 kg × 12, 60 kg 2 × 8 · seated cable row 61 kg 4 × 8 · seated dumbbell press 20 kg 4 × 8 · pec deck 30 kg 4 × 10–15 · back extension 2 × 10 · dead bug 3 × 8 · side plank 2 × 30 sec · 14 min stretch. Thrusters and farmers hold not recorded. Started 6 min after the run. Strava sets."
+  },
+  {
+    "date": "2026-12-11",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 6.5 km",
+    "title": "Morning Run (treadmill)",
+    "distanceKm": 9.29,
+    "time": "1:00:10",
+    "avgHr": 135,
+    "maxHr": 156,
+    "pace": "6:28/km",
+    "note": "6.5 km at 5:36/km (every km 5:33–5:44, heart rate 140–152), then 2.8 km at 7:53–9:29/km. The 6.5 km was faster than Runna's 5:55 limit throughout."
+  },
+  {
+    "date": "2026-12-11",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Hotel strength B · single leg + pull",
+    "title": "Morning Weight Training · single leg + pull",
+    "time": "52:15",
+    "note": "Barbell split squat 20 kg 3 × 7–8 · step-up 3 × 10 · dumbbell row 25 kg 3 × 12 · incline dumbbell bench 25 kg 3 × 12 · seated dumbbell press 25 kg 3 × 8 · preacher curl 20 kg 3 × 10 · cable pushdown 25 kg 4 × 15 · pull-ups 1 × 4. Farmers hold, burpees and dead bug not recorded. Started 6 min after the run. Strava sets."
   }
 ]
