@@ -34,6 +34,7 @@ Every push to `main` goes live. These rules apply to every agent (Codex, ChatGPT
   - long run capped at 20 km 7–8 days before HYROX Hong Kong and Bangkok;
   - marathon-pace blocks carry "back off to 5:45–6:00/km if effort goes above RPE 7";
   - easy and long runs from 15 Dec carry "Heart rate under 150 on the easy running" (Amar, 14 Dec); Runna's pace limit stays;
+  - key runs from 15 Dec carry "Every rep at the written pace: not faster, and finish them all" (Amar, 14 Dec);
   - race plans in `src/seasonPlan.ts` stay as approved.
 
   The site plans the afternoon strength and HYROX sessions. Flight days have one session; hotel days have two.
@@ -45,7 +46,7 @@ Every push to `main` goes live. These rules apply to every agent (Codex, ChatGPT
   - no afternoon session at the weekend, on a flight day or in the 2 days before a race;
   - an easy day before and rest after each A race;
   - no optional-only travel days;
-  - every Runna easy and long run from 15 Dec shows the heart-rate line;
+  - every Runna easy and long run from 15 Dec shows the heart-rate line, and every key run the rep-pace line;
   - every week has a km target.
 
   Do not weaken these checks to make a change pass.

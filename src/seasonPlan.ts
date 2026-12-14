@@ -400,6 +400,9 @@ const inRunna = (iso: string) => iso >= runnaPlan.from && iso <= runnaPlan.to;
 // Heart-rate cap on Runna's easy and long runs (Amar, 14 Dec). Runna's pace limit stays as written.
 export const HR_CAP_FROM = '2026-12-15';
 export const HR_CAP_LINE = 'Heart rate under 150 on the easy running. If it climbs, slow down (approved 14 Dec).';
+// Rep pacing on Runna's key runs (Amar, 14 Dec). Runna's paces and reps stay as written.
+export const REP_PACE_FROM = '2026-12-15';
+export const REP_PACE_LINE = 'Every rep at the written pace: not faster, and finish them all. Rep 1 at the slow end of its range (approved 14 Dec).';
 const easyBike = (): Spec => ({ title: 'Easy bike · 30 min', type: 'RECOVERY', duration: '30 min', rpe: '2–3', blocks: [block('FLUSH', ['30 min easy bike + 10 min mobility.'])] });
 
 // Afternoon sessions (approved 9 Dec): up to five double days a week, Monday to Friday. Saturday is the
@@ -448,7 +451,8 @@ function runnaDay(iso: string): Spec {
   const name = r.title.startsWith(`${r.km}km `) ? r.title.slice(`${r.km}km `.length) : r.title;
   const mp = r.steps.some(x => /marathon pace/i.test(x)) ? ['Back off to 5:45–6:00/km if effort goes above RPE 7.'] : [];
   const hr = iso >= HR_CAP_FROM && (r.kind === 'EASY' || r.kind === 'LONG') ? [HR_CAP_LINE] : [];
-  const steps = [...r.steps, ...mp, ...hr];
+  const reps = iso >= REP_PACE_FROM && r.kind === 'QUALITY' ? [REP_PACE_LINE] : [];
+  const steps = [...r.steps, ...mp, ...hr, ...reps];
   const add = HOTEL_ADD[iso];
   return withMark({
     title: `${name} · ${r.km} km`, type: r.kind, duration: r.duration, rpe: r.kind === 'QUALITY' ? '7–8' : r.kind === 'LONG' ? '3–5' : '3–4',
