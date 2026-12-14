@@ -397,6 +397,9 @@ export function seasonDay(iso: string, dow: number, monday: string, n: number): 
 type RunnaRun = { kind: string; label: string; title: string; km: number; duration: string; steps: string[]; changed?: { was: string; why: string; drop?: boolean } };
 export const runnaPlan = runna as { from: string; to: string; checked: string; runs: Record<string, RunnaRun> };
 const inRunna = (iso: string) => iso >= runnaPlan.from && iso <= runnaPlan.to;
+// Heart-rate cap on Runna's easy and long runs (Amar, 14 Dec). Runna's pace limit stays as written.
+export const HR_CAP_FROM = '2026-12-15';
+export const HR_CAP_LINE = 'Heart rate under 150 on the easy running. If it climbs, slow down (approved 14 Dec).';
 const easyBike = (): Spec => ({ title: 'Easy bike · 30 min', type: 'RECOVERY', duration: '30 min', rpe: '2–3', blocks: [block('FLUSH', ['30 min easy bike + 10 min mobility.'])] });
 
 // Afternoon sessions (approved 9 Dec): up to five double days a week, Monday to Friday. Saturday is the
@@ -443,7 +446,9 @@ function runnaDay(iso: string): Spec {
   if (races[iso]) return withMark(races[iso], r);
   if (!r || r.changed?.drop) return withMark(NO_RUN[iso] ?? rest(), r);
   const name = r.title.startsWith(`${r.km}km `) ? r.title.slice(`${r.km}km `.length) : r.title;
-  const steps = r.steps.some(x => /marathon pace/i.test(x)) ? [...r.steps, 'Back off to 5:45–6:00/km if effort goes above RPE 7.'] : r.steps;
+  const mp = r.steps.some(x => /marathon pace/i.test(x)) ? ['Back off to 5:45–6:00/km if effort goes above RPE 7.'] : [];
+  const hr = iso >= HR_CAP_FROM && (r.kind === 'EASY' || r.kind === 'LONG') ? [HR_CAP_LINE] : [];
+  const steps = [...r.steps, ...mp, ...hr];
   const add = HOTEL_ADD[iso];
   return withMark({
     title: `${name} · ${r.km} km`, type: r.kind, duration: r.duration, rpe: r.kind === 'QUALITY' ? '7–8' : r.kind === 'LONG' ? '3–5' : '3–4',
