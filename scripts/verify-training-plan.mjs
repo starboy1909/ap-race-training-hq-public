@@ -9,7 +9,7 @@ const rd=new URL('../.race-verification.mjs',import.meta.url).pathname;
 await build({entryPoints:['src/raceData.ts'],bundle:true,platform:'node',format:'esm',outfile:rd,logLevel:'error'});
 try {
  const {buildPlan}=await import(target);
- const {A_RACES,RACE_DATES,CUTOVER,trackWindows,runnaPlan,PM,isFlightDay,REFRESH_FROM}=await import(sm);
+ const {A_RACES,RACE_DATES,CUTOVER,trackWindows,runnaPlan,PM,isFlightDay,REFRESH_FROM,HR_CAP_FROM,HR_CAP_LINE}=await import(sm);
  const weeks=buildPlan();const future=weeks.flatMap(w=>w.days).filter(d=>d.iso);
  const byIso=Object.fromEntries(future.map(d=>[d.iso,d]));
  const shift=(iso,n)=>new Date(Date.parse(iso+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -56,6 +56,9 @@ try {
   const d=byIso[iso];
   if(r.changed)assert.ok(d.note?.includes('Runna had:'),`changed runna run not marked on the site: ${iso}`);
   if(!r.changed)assert.ok(d.title.endsWith(`${r.km} km`)&&d.blocks[0].label.startsWith('RUNNA'),`site does not show the Runna run: ${iso}`);
+  // Heart-rate cap (Amar, 14 Dec): on every Runna easy and long run from HR_CAP_FROM, never before it
+  const shown=d.blocks[0]?.label.startsWith('RUNNA')&&d.blocks[0].items.includes(HR_CAP_LINE);
+  if(d.blocks[0]?.label.startsWith('RUNNA'))assert.equal(shown,iso>=HR_CAP_FROM&&['EASY','LONG'].includes(r.kind),`heart-rate cap line wrong on ${iso}`);
  }
  assert.ok(!JSON.stringify(runnaPlan).includes('runna.com'),'no Runna links in the mirror');
  // Afternoon sessions (approved 9 Dec): up to five double days a week, Monday to Friday; never on a race day, a flight day,
