@@ -407,7 +407,7 @@ export const PM: Record<string, Spec> = {
   '2026-11-24': lower('reduced'), '2026-11-26': hyrox('sim'),
   '2026-12-10': hotel.upper(), '2026-12-11': hotel.strengthB(),
   '2026-12-15': lower('reduced', 'Back from travel: 10% under your last gym loads.'), '2026-12-16': wallBallCarry('full'),
-  '2026-12-17': sim60('The baseline for sub-60, first day back on the sleds at Pro loads. Partner session if possible; solo works too.'), '2026-12-18': transitions(),
+  '2026-12-17': sim60('The baseline for sub-60, first day back on the sleds at Pro loads. Partner session if possible; solo works too. Pacing (approved 14 Dec): run 1 at 4:30/km, no faster, and all eight runs within 10 sec/km of each other.'), '2026-12-18': transitions(),
   '2026-12-21': sledErg(), '2026-12-22': sim60('Second simulation, 18 days out. Beat the 17 Dec run average.'), '2026-12-23': lower('reduced'),
   '2026-12-25': hotel.strengthA(),
   '2026-12-29': lower('reduced'), '2026-12-30': sledErg(),
