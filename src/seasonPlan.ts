@@ -32,7 +32,7 @@ export const travelWindows: [string, string][] = [
 export const isTravel = (iso: string) => travelWindows.some(([a, b]) => iso >= a && iso <= b);
 
 export const seasonGoals = [
-  ['1', '9 Jan · AIA HYROX Hong Kong Pro Doubles', 'Sub-60 (Amar, 9 Dec). Guangzhou on 22 Nov was 1:08:42 in Open Doubles, so this needs 8:46 off at heavier loads: runs at 4:22/km, stations 21:30, roxzone 3:30. Honest read: unlikely in 31 days, and planned as a real attempt anyway. The 31 Dec rehearsal picks the race plan: A sub-60, B sub-1:03, C sub-1:06.'],
+  ['1', '9 Jan · AIA HYROX Hong Kong Pro Doubles', 'Sub-60 (Amar, 9 Dec). Guangzhou on 22 Nov was 1:08:42 in Open Doubles, so this needs 8:46 off at heavier loads: runs at 4:22/km, stations 21:30, roxzone 3:30. Simulations so far: runs 38:08 on 17 Dec, then 36:48 on 22 Dec off longer rests, against 34:56; your half of the stations 16:40 and 16:30 against 10:45. Honest read: sub-60 is unlikely on 9 Jan, and planned as a real attempt anyway. The 31 Dec rehearsal picks the race plan: A sub-60, B sub-1:03, C sub-1:06.'],
   ['2', '13 Feb · BYD HYROX Bangkok Pro Doubles', 'Second sub-60 attempt with its own taper. Heat costs 5–10 sec/km, so the stations have to carry more of it.'],
   ['3', '17 Apr · HYROX Nagoya Pro Doubles', 'Third sub-60 attempt, with a four-week two-a-day build after Taipei. The most likely of the three.'],
   ['4', '17 Jan · Standard Chartered Hong Kong Marathon', 'Raced 8 days after HYROX Hong Kong (Amar, 21 Nov). Target 4:20–4:30 on a hilly course; stretch is beating the 4:23:56 PB. HYROX training comes back first afterwards.'],
@@ -41,22 +41,22 @@ export const seasonGoals = [
 ];
 
 export const performanceMarkers = [
-  ['Back squat', '60 kg × 5 straight set on 19 Oct (70 kg × 3 top set, 5 Oct)', '80 kg × 5 by Hong Kong', 'Working sets 4 × 5 from 60 kg; +2.5 kg a week when every set is clean with 2 reps in reserve'],
-  ['Romanian deadlift', '40 kg × 8 × 3 on 14 Oct (3 × 8 met); 12/10/7/7 on 19 Oct', '60 kg × 8 by Hong Kong', 'Build 40 kg to 3 × 8, then +2.5 kg a week'],
-  ['Sandbag lunge, 30 kg', 'Slowest station (10:55 at HK Singles). 3 × 30 m on 14 Oct, 2 × 25 m on 19 Oct; run 8 of the 24 Oct sim faded to 6:11/km after the lunges', '50 m unbroken by December', 'Monday lower day + Friday HYROX'],
-  ['Wall balls, 9 kg', 'Second slowest station (10:45 at HK Singles). 4 × 20 done on 22 Oct: October target met', '50 reps in 2 sets by December', '4×20 → 3×25 → 2×25 → 35 + 15'],
-  ['Roxzone', '4:19 at Guangzhou (22 Nov, Open Doubles)', '3:30 in Pro Doubles', 'Friday roxzone drills; timed transitions in every HYROX session'],
-  ['Threshold pace', '4:54–5:07/km reps (Sep 2026)', '4:45–4:50/km by March', '5 sec/km faster every two weeks when all reps land at RPE 7 or less'],
-  ['5K', '25:27 for 5.6K (2025 JPM); 21 Oct 5 × 1 km averaged 4:26 at RPE 8', 'Sub-21 by spring 2027, back toward the 20:55 PB', 'October 5K block, then a time trial after Osaka'],
+  ['Back squat', '70 kg × 4 and × 5 on 23 Dec (60 kg × 5 in October)', '80 kg × 5 by Hong Kong', 'Working sets 4 × 5 from 60 kg; +2.5 kg a week when every set is clean with 2 reps in reserve'],
+  ['Romanian deadlift', '50 kg × 5 × 2 on 23 Dec; 40 kg × 10 / 8 / 8 on 15 Dec', '60 kg × 8 by Hong Kong', 'Build 40 kg to 3 × 8, then +2.5 kg a week'],
+  ['Sandbag lunge, 30 kg', '50 m in 2:45 (17 Dec) and 2:40 (22 Dec) in the simulations. Run 8 after them: 5:48/km, then 4:46/km', '50 m unbroken in 1:10', 'Lower-strength day and every simulation'],
+  ['Wall balls, 9 kg', 'Sets of 50 and 32 on 16 Dec: December target met. 50 in 2:32 (17 Dec) and 2:22 (22 Dec) in the simulations', '2 × 50 unbroken', '30 + 20, then 5 more reps in the first part each week'],
+  ['Roxzone', '4:19 at Guangzhou (22 Nov, Open Doubles). In the simulations, about 12 min (17 Dec) and 18 min (22 Dec) passed between runs and stations', '3:30 in Pro Doubles', 'Friday roxzone drills; timed transitions in every HYROX session'],
+  ['Threshold pace', '4:53–5:04/km for four of five km (14 Dec tempo)', '4:45–4:50/km by March', '5 sec/km faster every two weeks when all reps land at RPE 7 or less'],
+  ['5K', '27:05 for 5.6K at JPM on 5 Nov 2026, in heat (25:27 in 2025); 21 Oct 5 × 1 km averaged 4:26 at RPE 8', 'Sub-21 by spring 2027, back toward the 20:55 PB', 'October 5K block, then a time trial after Osaka'],
 ];
 
 export const paceGuide = [
   ['Recovery', '6:30–7:10/km', 'RPE 2–3 · full sentences'],
-  ['Easy / long', 'No faster than 5:50/km to 8 Nov; from 9 Nov no faster than 5:40/km with heart rate under 150', 'RPE 3–4 · a limit, not a target. October easy runs at 5:30–5:45 held heart rate 123–145, so the ceiling moves 10 sec. Slower in heat or on hills is fine'],
-  ['Marathon', 'Runs follow Runna from 23 Nov: 5:35/km blocks before the Hong Kong Marathon, 5:20/km before Osaka', 'Back off to 5:45–6:00/km if effort goes above RPE 7. Your real marathons were 6:15–6:28/km, so the 17 Jan race plan stays 4:20–4:30'],
+  ['Easy / long', 'Heart rate under 150. Runs the site plans: no faster than 5:40. Runna runs, to Osaka: the limit on the session, now no faster than 5:55/km', 'RPE 3–4 · a limit, not a target. Runna moves its limit to 5:50 on 28 Dec, 5:45 on 20 Jan and 5:40 on 8 Feb. Heart rate decides: 11 km at 5:35 on the treadmill held 132 on 21 Dec, while a hilly 11 km on 15 Dec went over 170'],
+  ['Marathon', 'Runs follow Runna: 12 km at 5:20/km on 26 Dec, 3 × 1.6 km at 5:35/km on 12 Jan', 'Back off to 5:45–6:00/km if effort goes above RPE 7. Your real marathons were 6:15–6:28/km, so the 17 Jan race plan stays 4:20–4:30'],
   ['Threshold / tempo', '4:55–5:05/km (11.8–12.2 kph)', 'RPE 7 · from your Sep 2026 reps (4:54–5:07). 5 sec/km faster every two weeks when all reps land at RPE 7 or less'],
-  ['Intervals / 5K pace', '4:35–4:45/km (12.6–13.1 kph) · JPM race pace 4:30/km', 'RPE 8 · 400 m–1.6 km reps, walking recoveries as in Runna. 21 Oct benchmark 4:26 avg at RPE 8: the band moves to 4:30–4:40 after JPM if the race is run at 4:30 or faster'],
-  ['Compromised HYROX km', '4:20–4:30/km for sub-60 (Guangzhou averaged 4:55/km)', 'RPE 8 · run 1 at 4:30. First 200 m controlled after sleds, then settle'],
+  ['Intervals / 5K pace', '4:35–4:45/km (12.6–13.1 kph)', 'RPE 8 · 400 m–1.6 km reps, walking recoveries as in Runna. 21 Oct benchmark 4:26 avg at RPE 8, but JPM on 5 Nov was 4:51/km, so the band stays'],
+  ['Compromised HYROX km', '4:20–4:30/km for sub-60 (Guangzhou averaged 4:55, the simulations 4:46 and 4:36)', 'RPE 8 · run 1 at 4:30. First 200 m controlled after sleds, then settle'],
 ];
 
 // Sub-60 Pro Doubles model (Amar, 9 Dec) beside the Guangzhou Open Doubles splits of 22 Nov.

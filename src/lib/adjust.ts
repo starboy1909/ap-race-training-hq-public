@@ -43,7 +43,7 @@ function shorter(s: Session): Session {
 
 function flat(s: Session): Session {
   if (s.kind === 'REST' || s.kind === 'RACE') return s;
-  const line = s.kind === 'QUALITY' ? 'Run the same distance at easy pace, no faster than 5:40/km. No fast reps today.'
+  const line = s.kind === 'QUALITY' ? 'Run the same distance easy: no faster than 5:55/km and heart rate under 150. No fast reps today.'
     : isRun(s) ? 'Same run at the slow end of the range. Walk breaks are fine.'
     : s.kind === 'STRENGTH' ? 'Same exercises, 10% lighter. Stop every set 3 reps short.'
     : 'Half the rounds or reps at an easy pace. Sleds at half load; technique only.';
