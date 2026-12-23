@@ -879,7 +879,8 @@
     "avgHr": 155,
     "maxHr": 177,
     "pace": "5:45/km",
-    "note": "Tempo 5 km at 4:53 / 5:47 / 5:02 / 5:02 / 5:04 against 4:55–5:15: four of five on target, km 2 slow. Heart rate 164 → 173 in the tempo. 1.5 km warm-up; 3.3 km cool-down at 5:42–5:50, 2.4 km more than planned. Flight day."
+    "reps": "1@4:53 1@5:47 1@5:02 1@5:02 1@5:04",
+    "note": "Tempo 5 km against 4:55–5:15: three of five km on target, km 1 two seconds fast, km 2 slow at 5:47. Heart rate 164 → 173 in the tempo. 1.5 km warm-up; 3.3 km cool-down at 5:42–5:50, 2.4 km more than planned. Flight day."
   },
   {
     "date": "2026-12-15",
@@ -892,7 +893,7 @@
     "avgHr": 159,
     "maxHr": 184,
     "pace": "6:13/km",
-    "note": "Km 5:40–6:52 on an 83 m route. Heart rate above 150 in 8 of 11 km, 174–175 in km 5–7: over the heart-rate cap that started this day."
+    "note": "Km 5:40–6:52 on an 83 m route. Heart rate above 150 in 9 of 11 km, 174–175 in km 5–7: over the heart-rate cap that started this day."
   },
   {
     "date": "2026-12-15",
@@ -914,7 +915,8 @@
     "avgHr": 141,
     "maxHr": 178,
     "pace": "5:50/km",
-    "note": "2 × 1.6 km at 4:45 and 4:38/km against 4:55 (4:45–5:05): rep 1 at the fast end, rep 2 faster than the range. Both reps done. Then 5.3 km at 5:20–5:50, 5.3 km more than planned."
+    "reps": "1.6@4:45 1.6@4:38",
+    "note": "2 × 1.6 km at 4:45 and 4:38/km against 4:55 (4:45–5:05): rep 1 at the fast end, rep 2 faster than the range. Both reps done. Then 5.5 km at 5:20–5:50; the run was 5.3 km longer than planned."
   },
   {
     "date": "2026-12-16",
@@ -935,9 +937,9 @@
     "time": "1:06:52",
     "avgHr": 154,
     "maxHr": 187,
-    "reps": "1@4:46 1@4:38 1@4:48 1@4:30 1@4:19 1@4:41 1@4:48 1@5:50",
+    "reps": "1@4:44 1@4:37 1@4:48 1@4:28 1@4:18 1@4:38 1@4:47 1@5:48",
     "stations": "SkiErg 500 m 2:15 · sled push 25 m at 202 kg 1:09 · sled pull 25 m at 153 kg 2:01 · burpee broad jumps 40 m 2:19 · row 500 m 2:27 · farmers carry 100 m at 2 × 32 kg 1:12 · sandbag lunges 50 m at 30 kg 2:45 · wall balls 50 at 9 kg 2:32",
-    "note": "Doubles share at Pro loads, solo. Runs 38:20 (4:47/km) against 34:56; stations 16:40 against 10:45 (half of the 21:30 table). Run 8 at 5:50 after the lunges. Done in the morning; the 5.5 km easy run was not done. 10 min easy ride warm-up folded in. Splits from Amar's Strava note."
+    "note": "Doubles share at Pro loads. Runs 38:08 by lap (4:46/km) against 34:56; stations 16:40 against 10:45 (half of the 21:30 table); about 12 min between runs and stations. Run 8 at 5:48 after the lunges. Done in the morning; the 5.5 km easy run was not done. 10 min easy ride warm-up folded in. Station splits from Amar's Strava note, run splits from the laps."
   },
   {
     "date": "2026-12-18",
@@ -950,7 +952,7 @@
     "avgHr": 149,
     "maxHr": 161,
     "pace": "5:40/km",
-    "note": "Every km 5:33–5:52, faster than Runna's 5:55 limit in 4 of 5. Heart rate 139 → 154, above 150 in km 3–5."
+    "note": "Every km 5:33–5:52, all faster than Runna's 5:55 limit. Heart rate 139 → 154, above 150 in km 3–5."
   },
   {
     "date": "2026-12-18",
@@ -973,7 +975,7 @@
     "avgHr": 140,
     "maxHr": 154,
     "pace": "5:54/km",
-    "note": "Full 23 km. Every km 5:32–6:13, heart rate 129 → 148 and under 150 in every km. Three short stops (elapsed 2:23:54). Logged RPE 8."
+    "note": "Full 23 km. Every km 5:32–6:13, average heart rate 129–148 by km (peak 154). Three short stops (elapsed 2:23:54). Logged RPE 8."
   },
   {
     "date": "2026-12-20",
