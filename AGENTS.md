@@ -5,11 +5,12 @@ Every push to `main` goes live. These rules apply to every agent (Codex, ChatGPT
 
 ## 1. How changes reach `main`
 - Never push to `main`. Work on a branch and open a pull request.
-- **Do not merge your own pull request.** Leave it open. Claude reviews every pull request from Codex or any other agent against these rules, runs `npm run check` on it, and merges it only if it holds up. Otherwise Claude comments with the reason. Amar merges Claude's own pull requests.
+- **Codex and every other agent: do not merge your own pull request.** Leave it open. Claude reviews it against these rules, runs `npm run check` on it, and merges it only if it holds up. Otherwise Claude comments with the reason.
+- **Claude merges its own pull requests once `npm run check` passes** (Amar, 23 Dec), then confirms the deploy. This covers how a change ships, not what may change: a future workout still needs Amar's explicit approval first.
 - Run `npm ci` and `npm run check` before every push. Do not push if it fails.
   `npm run check` runs the unit tests (`scripts/garmin-analysis-core.test.mjs`, `src/lib/*.test.ts`), `scripts/verify-training-plan.mjs` (season rules) and the build.
 - One pull request per change. Explain what changed and why in the PR description, with the evidence.
-- No scheduled jobs, automations or scripts that commit or push on their own. The one exception is Claude's Sunday sync, which only opens a pull request. It also refreshes the Runna mirror (`src/data/runna.json`) from Amar's Runna calendar.
+- No scheduled jobs, automations or scripts that commit or push on their own. The one exception is Claude's Sunday sync, which goes through a pull request like any other change and is merged under the rule above. It also refreshes the Runna mirror (`src/data/runna.json`) from Amar's Runna calendar.
 
 ## 2. Where things live
 | What | File | Rule |
