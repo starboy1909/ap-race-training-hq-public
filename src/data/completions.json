@@ -867,5 +867,123 @@
     "title": "Morning Weight Training · single leg + pull",
     "time": "52:15",
     "note": "Barbell split squat 20 kg 3 × 7–8 · step-up 3 × 10 · dumbbell row 25 kg 3 × 12 · incline dumbbell bench 25 kg 3 × 12 · seated dumbbell press 25 kg 3 × 8 · preacher curl 20 kg 3 × 10 · cable pushdown 25 kg 4 × 15 · pull-ups 1 × 4. Farmers hold, burpees and dead bug not recorded. Started 6 min after the run. Strava sets."
+  },
+  {
+    "date": "2026-12-14",
+    "type": "run",
+    "source": "strava",
+    "planned": "Tempo 5km · 8 km",
+    "title": "Lunch Run (treadmill) · tempo",
+    "distanceKm": 10.45,
+    "time": "1:00:01",
+    "avgHr": 155,
+    "maxHr": 177,
+    "pace": "5:45/km",
+    "reps": "1@4:53 1@5:47 1@5:02 1@5:02 1@5:04",
+    "note": "Tempo 5 km against 4:55–5:15: three of five km on target, km 1 two seconds fast, km 2 slow at 5:47. Heart rate 164 → 173 in the tempo. 1.5 km warm-up; 3.3 km cool-down at 5:42–5:50, 2.4 km more than planned. Flight day."
+  },
+  {
+    "date": "2026-12-15",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 11 km",
+    "title": "Morning Run (outdoor, hilly)",
+    "distanceKm": 11.01,
+    "time": "1:08:24",
+    "avgHr": 159,
+    "maxHr": 184,
+    "pace": "6:13/km",
+    "note": "Km 5:40–6:52 on an 83 m route. Heart rate above 150 in 9 of 11 km, 174–175 in km 5–7: over the heart-rate cap that started this day."
+  },
+  {
+    "date": "2026-12-15",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Lower strength · squat, lunge, hinge",
+    "title": "Lunch Weight Training · lower",
+    "time": "1:07:23",
+    "note": "Back squat ramp 20 / 40 / 50 kg, then 60 kg × 6, 6, 4, 4 · sandbag lunges 30 kg 2 × 25 · RDL 40 kg 3 × 8–10 · tibialis raise 3 × 30 · calf raises and machine calf press 60 kg 3 × 15–20 · leg curl 30 kg 3 × 8. Strava sets."
+  },
+  {
+    "date": "2026-12-16",
+    "type": "run",
+    "source": "strava",
+    "planned": "Mile Repeats · 5 km",
+    "title": "Morning Run (treadmill) · mile repeats",
+    "distanceKm": 10.28,
+    "time": "1:00:01",
+    "avgHr": 141,
+    "maxHr": 178,
+    "pace": "5:50/km",
+    "reps": "1.6@4:45 1.6@4:38",
+    "note": "2 × 1.6 km at 4:45 and 4:38/km against 4:55 (4:45–5:05): rep 1 at the fast end, rep 2 faster than the range. Both reps done. Then 5.5 km at 5:20–5:50; the run was 5.3 km longer than planned."
+  },
+  {
+    "date": "2026-12-16",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Upper + wall balls + carry",
+    "title": "Morning Weight Training · upper + wall balls",
+    "time": "1:08:46",
+    "note": "Chest press 40 kg × 10, 50 kg 2 × 8 · machine row 40 kg 3 × 10 · wall balls 9 kg 50 + 32 · lat pulldown 54 kg 3 × 10 · dumbbell press 15 kg × 10, 20 kg 2 × 8. Carry not recorded. Straight after the run. Strava sets."
+  },
+  {
+    "date": "2026-12-17",
+    "type": "hyrox",
+    "source": "strava",
+    "planned": "Easy Run · 5.5 km + HYROX Doubles simulation · 8 × 1 km",
+    "title": "HYROX Pro Doubles simulation (treadmill)",
+    "distanceKm": 9.37,
+    "time": "1:06:52",
+    "avgHr": 154,
+    "maxHr": 187,
+    "reps": "1@4:44 1@4:37 1@4:48 1@4:28 1@4:18 1@4:38 1@4:47 1@5:48",
+    "stations": "SkiErg 500 m 2:15 · sled push 25 m at 202 kg 1:09 · sled pull 25 m at 153 kg 2:01 · burpee broad jumps 40 m 2:19 · row 500 m 2:27 · farmers carry 100 m at 2 × 32 kg 1:12 · sandbag lunges 50 m at 30 kg 2:45 · wall balls 50 at 9 kg 2:32",
+    "note": "Doubles share at Pro loads. Runs 38:08 by lap (4:46/km) against 34:56; stations 16:40 against 10:45 (half of the 21:30 table); about 12 min between runs and stations. Run 8 at 5:48 after the lunges. Done in the morning; the 5.5 km easy run was not done. 10 min easy ride warm-up folded in. Station splits from Amar's Strava note, run splits from the laps."
+  },
+  {
+    "date": "2026-12-18",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 5 km",
+    "title": "Lunch Run (treadmill)",
+    "distanceKm": 5.29,
+    "time": "30:01",
+    "avgHr": 149,
+    "maxHr": 161,
+    "pace": "5:40/km",
+    "note": "Every km 5:33–5:52, all faster than Runna's 5:55 limit. Heart rate 139 → 154, above 150 in km 3–5."
+  },
+  {
+    "date": "2026-12-18",
+    "type": "hyrox",
+    "source": "strava",
+    "planned": "Roxzone drills + erg technique",
+    "title": "Lunch HIIT · engine",
+    "time": "41:12",
+    "stations": "Kettlebell swings 9 min · jump rope 2 × 3–4 min · burpees 14 · row 2 × 1:33 · 12 min unlabelled",
+    "note": "Straight after the run. Station transitions and SkiErg not recorded as written."
+  },
+  {
+    "date": "2026-12-19",
+    "type": "run",
+    "source": "strava",
+    "planned": "Long Run · 23 km",
+    "title": "Morning Run · long run (outdoor, rain)",
+    "distanceKm": 23.01,
+    "time": "2:15:50",
+    "avgHr": 140,
+    "maxHr": 154,
+    "pace": "5:54/km",
+    "note": "Full 23 km. Every km 5:32–6:13, average heart rate 129–148 by km (peak 154). Three short stops (elapsed 2:23:54). Logged RPE 8."
+  },
+  {
+    "date": "2026-12-20",
+    "type": "ride",
+    "source": "strava",
+    "planned": "Rest",
+    "title": "Easy rides",
+    "time": "1:10:39",
+    "note": "Four easy rides of 5–29 min, 10.7 km in total. Rest day otherwise."
   }
 ]
