@@ -3,6 +3,7 @@ export const raceHistory = [
   ["Wuhan · 11 Apr", "Open Doubles · Andy", "1:16:35", "Run 5:12 · Functional 28:31 · Roxzone 6:32"],
   ["Hong Kong · 9 May", "Pro Singles", "1:45:24", "Run 4:46 · Functional 55:13 · Roxzone 12:09"],
   ["Delhi · 25 Jul", "Pro Doubles · constrained", "1:27:54", "Partner-paced; Amar carried more station work"],
+  ["Guangzhou · 22 Nov", "Open Doubles", "1:08:42", "Run 4:55 · Functional 25:07 · Roxzone 4:19 (ROXFIT splits)"],
 ];
 
 export const singlesStationTrend = [

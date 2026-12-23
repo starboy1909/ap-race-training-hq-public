@@ -11,7 +11,7 @@ import { raceHistory, singlesStationTrend } from '../hyroxHistory';
 import { sessionLoads, fitnessSeries, weeklyKmSeries, basisCounts, HR_REST, HR_MAX } from '../lib/load.ts';
 import { LIFTS, liftSeries, e1rm, progressionReady } from '../lib/strength.ts';
 import { scorecard } from '../lib/scorecard.ts';
-import { fmtDay, fmtShort } from '../lib/dates.ts';
+import { fmtDay, fmtShort, mondayOf } from '../lib/dates.ts';
 import type { Day, Week, LoggedEntry, StrengthEntry } from '../lib/types.ts';
 
 type Props = { today: string; weeks: Week[]; days: Day[]; index: Map<string, LoggedEntry[]>; strength: StrengthEntry[] };
@@ -33,7 +33,7 @@ export function Profile({ today, weeks, days, index, strength }: Props) {
       <div className="sec"><h3>Where the time is</h3><span>biggest first</span></div>
       <Sub60Rank />
       <div className="sec"><h3>Weekly km</h3><span>band = target</span></div>
-      <BarChart title="Weekly km logged against the plan target" unit=" km" bars={km.map(w => ({ label: w.label.replace('W', ''), value: w.actualKm, band: w.planned ? [w.planned.min, w.planned.max] : undefined, highlight: w.mondayIso <= today && today <= w.mondayIso.replace(/\d\d$/, m => String(Number(m) + 6).padStart(2, '0')) }))} />
+      <BarChart title="Weekly km logged against the plan target" unit=" km" bars={km.map(w => ({ label: w.label.replace('W', ''), value: w.actualKm, band: w.planned ? [w.planned.min, w.planned.max] : undefined, highlight: w.mondayIso === mondayOf(today) }))} />
       <div className="sec"><h3>Key sessions</h3><span>hit · hold · repeat</span></div>
       {judged.length ? <div className="score-list">{judged.slice(0, 6).map(s => <article key={s.date} className={`score ${s.verdict}`}><span className="verdict">{s.verdict}</span><b>{s.title.split(' · ')[0]}</b><small>{fmtShort(s.date)} · target {s.target} · ran {s.actual}</small></article>)}</div> : <p className="empty">Key sessions show here once their rep paces are logged against a pace target.</p>}
     </Overview>

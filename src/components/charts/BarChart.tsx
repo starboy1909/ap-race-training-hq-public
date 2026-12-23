@@ -10,8 +10,8 @@ export function BarChart({ bars, unit = '', title }: { bars: Bar[]; unit?: strin
     <desc>{title}</desc>
     {ticks.map(t => <g key={t}><line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className="grid" /><text x={pad.l - 6} y={y(t) + 4} className="tick" textAnchor="end">{t}</text></g>)}
     {bars.map((b, i) => <g key={i}>
-      {b.band && <rect x={x(i) + bw * 0.12} width={bw * 0.76} y={y(b.band[1])} height={Math.max(1, y(b.band[0]) - y(b.band[1]))} className="band" />}
       <rect x={x(i) + bw * 0.22} width={bw * 0.56} y={y(b.value)} height={Math.max(0, H - pad.b - y(b.value))} className={`bar${b.highlight ? ' highlight' : ''}`} rx="3" />
+      {b.band && <rect x={x(i) + bw * 0.12} width={bw * 0.76} y={y(b.band[1]) - (b.band[0] === b.band[1] ? 1.5 : 0)} height={Math.max(3, y(b.band[0]) - y(b.band[1]))} className="band" />}
       <text x={x(i) + bw / 2} y={H - pad.b + 16} className="tick" textAnchor="middle">{b.label}</text>
     </g>)}
   </svg>;

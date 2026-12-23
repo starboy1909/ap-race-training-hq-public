@@ -2,7 +2,7 @@ import { reviseFuture } from './buildRevision';
 import { legacyWeeks, type Day, type Week } from './trainingHistory';
 import { CUTOVER, isTravel, seasonAfternoon, seasonDay, seasonSecondary, seasonWeek, travelWindows } from './seasonPlan';
 export { paceGuide, scheduleChangePolicy } from './seasonPlan';
-export const planReviewed = '2026-12-09';
+export const planReviewed = '2026-12-23';
 export const stations = [
  ['SkiErg','1,000 m','Machine resistance chosen individually; no kg prescription'],
  ['Sled push','50 m = 4 × 12.5 m','202 kg TOTAL including sled'],

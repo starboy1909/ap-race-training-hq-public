@@ -85,10 +85,10 @@ details.fold { border-top: 1px solid var(--border); }
 .chart { width: 100%; height: auto; display: block; margin: 4px 0; background: var(--surface); border-radius: var(--r-l); padding: 10px 6px 4px; }
 .chart .grid { stroke: var(--border); stroke-width: 1; }
 .chart .tick { fill: var(--text-muted); font-size: 13px; font-family: var(--font-body); }
-.chart .bar { fill: var(--surface-2); }
+.chart .bar { fill: #3F6FB8; }
 .chart .bar.highlight { fill: var(--accent); }
 .chart .bar.faint { fill: var(--border-strong); }
-.chart .band { fill: rgba(91, 155, 255, .28); }
+.chart .band { fill: rgba(244, 246, 248, .6); }
 .chart .line { stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; fill: none; }
 .line.accent, .spark .line.accent { stroke: var(--accent); }
 .line.warn { stroke: var(--warn); }
