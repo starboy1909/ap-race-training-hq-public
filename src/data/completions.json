@@ -1067,5 +1067,62 @@
     "title": "Lunch Weight Training · pull",
     "time": "1:26:19",
     "note": "Sled pull 100 kg × 10, 12, 12, 12 as logged · pull-ups 6, 6 and weighted doubles at 5–10 kg · barbell row 40 kg × 10, 12 · single-arm pulldown 30 kg 2 × 9–10 · underhand pulldown 45 kg × 10, 8 · rear delts. Third session of the day. Strava sets."
+  },
+  {
+    "date": "2026-12-24",
+    "type": "run",
+    "source": "strava",
+    "planned": "Easy Run · 6 km",
+    "title": "Morning Run (outdoor)",
+    "distanceKm": 6.37,
+    "time": "38:24",
+    "avgHr": 136,
+    "maxHr": 158,
+    "pace": "6:02/km",
+    "note": "Hilly, 67 m of climb. Km 1–6 at 5:51–6:22, one just faster than Runna's 5:55 limit and five inside it; last 0.4 km at 4:40/km. Average heart rate 119–145 by km, with short climbs above 150. Two stops (elapsed 48:03)."
+  },
+  {
+    "date": "2026-12-25",
+    "type": "strength",
+    "source": "strava",
+    "planned": "Hotel strength A · legs + push",
+    "title": "Morning Weight Training · hotel",
+    "time": "49:59",
+    "note": "Goblet squat 10 kg × 10, 20 kg × 7, 25 kg × 6 and × 8 · deadlift 20 kg × 10, 8, 8, 8 · calf raises 30 kg 4 × 20 · thrusters 10 kg 4 × 15 · machine chest press 40 kg 3 × 10 · glute bridges, leg raises and banded quads. Walking lunges not logged. Strava sets."
+  },
+  {
+    "date": "2026-12-25",
+    "type": "ride",
+    "source": "strava",
+    "planned": "Easy Run · 5 km (swapped for the bike)",
+    "title": "Indoor Morning Ride",
+    "time": "22:55",
+    "note": "Straight after the strength session. The 5 km easy run was not done."
+  },
+  {
+    "date": "2026-12-26",
+    "type": "run",
+    "source": "strava",
+    "planned": "Race Practice Long Run · 27 km",
+    "title": "Morning Run · long run (treadmill)",
+    "distanceKm": 21.17,
+    "time": "1:54:07",
+    "avgHr": 125,
+    "maxHr": 163,
+    "pace": "5:23/km",
+    "note": "21.2 of 27 km. The easy 15 km was mostly at 5:12–5:41 (slower around the stops), then six km of the planned 12 km at 5:20: 5:17, 5:10, 4:54, 5:01, 4:41, 4:04, all faster than written. Average heart rate 137 → 157 over those six. Four stops, 23 min in total (elapsed 2:16:55). Treadmill pace as logged by the watch."
+  },
+  {
+    "date": "2026-12-27",
+    "type": "run",
+    "source": "strava",
+    "planned": "Rest",
+    "title": "Morning Run (treadmill)",
+    "distanceKm": 10.02,
+    "time": "55:35",
+    "avgHr": 121,
+    "maxHr": 155,
+    "pace": "5:33/km",
+    "note": "Not planned: an easy 10 km on the rest day. Every km 5:21–5:43, average heart rate 124–135 by km outside the stop. One stop of 8 min (elapsed 1:03:25)."
   }
 ]
