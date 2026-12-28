@@ -331,17 +331,13 @@
       ]
     },
     "2026-12-28": {
-      "kind": "QUALITY",
-      "label": "Tempo",
-      "title": "Progressive Run",
-      "km": 9,
-      "duration": "45m–55m",
+      "kind": "EASY",
+      "label": "Easy Run",
+      "title": "6.5km Easy Run",
+      "km": 6.5,
+      "duration": "35m–40m",
       "steps": [
-        "1.5km warm up at a conversational pace (no faster than 5:50/km)",
-        "2km at 5:20/km",
-        "2km at 5:00/km",
-        "2km at 4:55/km, 90s walking rest",
-        "1.5km cool down at a conversational pace (or slower!)"
+        "6.5km easy run at a conversational pace (no faster than 5:50/km). This is a limit, not a target - run at whatever pace feels truly easy!"
       ]
     },
     "2026-12-29": {
