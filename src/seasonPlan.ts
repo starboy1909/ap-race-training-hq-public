@@ -52,7 +52,7 @@ export const performanceMarkers = [
 
 export const paceGuide = [
   ['Recovery', '6:30–7:10/km', 'RPE 2–3 · full sentences'],
-  ['Easy / long', 'Heart rate under 150. Runs the site plans: no faster than 5:40. Runna runs, to Osaka: the limit on the session, now no faster than 5:55/km', 'RPE 3–4 · a limit, not a target. Runna moves its limit to 5:50 on 28 Dec, 5:45 on 20 Jan and 5:40 on 8 Feb. Heart rate decides: 11 km at 5:35 on the treadmill held 132 on 21 Dec, while a hilly 11 km on 15 Dec went over 170'],
+  ['Easy / long', 'Heart rate under 150. Runs the site plans: no faster than 5:40. Runna runs, to Osaka: the limit on the session, now no faster than 5:50/km', 'RPE 3–4 · a limit, not a target. Runna moves its limit to 5:45 on 20 Jan and 5:40 on 8 Feb. Heart rate decides: 11 km at 5:35 on the treadmill held 132 on 21 Dec, while a hilly 11 km on 15 Dec went over 170'],
   ['Marathon', 'Runs follow Runna: 12 km at 5:20/km on 26 Dec, 3 × 1.6 km at 5:35/km on 12 Jan', 'Back off to 5:45–6:00/km if effort goes above RPE 7. Your real marathons were 6:15–6:28/km, so the 17 Jan race plan stays 4:20–4:30'],
   ['Threshold / tempo', '4:55–5:05/km (11.8–12.2 kph)', 'RPE 7 · from your Sep 2026 reps (4:54–5:07). 5 sec/km faster every two weeks when all reps land at RPE 7 or less'],
   ['Intervals / 5K pace', '4:35–4:45/km (12.6–13.1 kph)', 'RPE 8 · 400 m–1.6 km reps, walking recoveries as in Runna. 21 Oct benchmark 4:26 avg at RPE 8, but JPM on 5 Nov was 4:51/km, so the band stays'],
@@ -376,7 +376,7 @@ function withTrack(iso: string, spec: Spec): Spec {
 // Easy ceiling: 5:50/km until 8 Nov 2026. From the Hong Kong block (9 Nov) easy runs are no faster than
 // 5:40/km and long runs 5:40–6:20/km, both with heart rate under 150, from October's easy and long runs
 // at 5:30–5:45 with average heart rate 123–145 (approved 25 Oct).
-// Applied by date so published days keep their text.
+// Applied by date so published days keep their text. Runna's own steps are never rewritten: they carry Runna's limit.
 export const EASY_CEILING_FROM = '2026-11-09';
 const EASY_RULES: [string, string][] = [
   ['no faster than 5:50/km', 'no faster than 5:40/km (heart rate under 150)'],
@@ -384,7 +384,7 @@ const EASY_RULES: [string, string][] = [
 ];
 function withEasyCeiling(iso: string, spec: Spec): Spec {
   if (iso < EASY_CEILING_FROM || !spec.blocks?.some(b => b.items.some(i => EASY_RULES.some(([from]) => i.includes(from))))) return spec;
-  return { ...spec, blocks: spec.blocks.map(b => ({ ...b, items: b.items.map(i => EASY_RULES.reduce((t, [from, to]) => t.replace(from, to), i)) })) };
+  return { ...spec, blocks: spec.blocks.map(b => b.label.startsWith('RUNNA') ? b : { ...b, items: b.items.map(i => EASY_RULES.reduce((t, [from, to]) => t.replace(from, to), i)) }) };
 }
 
 export function seasonDay(iso: string, dow: number, monday: string, n: number): Spec {
